@@ -1,0 +1,56 @@
+.engineering-page .label-result {
+  font-size: clamp(54px, 5.5vw, 68px);
+  letter-spacing: -3px;
+}
+.engineering-preview {
+  margin-top: 32px;
+}
+.engineering-preview > a {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.engineering-preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.engineering-preview figcaption {
+  margin-top: 14px;
+  color: var(--text-muted);
+  font-size: 11px;
+  line-height: 1.9;
+}
+.engineering-preview > a:hover {
+  border-color: var(--accent);
+}
+.engineering-gallery {
+  max-width: none;
+}
+.engineering-gallery figure > a,
+.engineering-gallery figcaption {
+  max-width: none;
+}
+.engineering-gallery img {
+  aspect-ratio: 8 / 5;
+  object-fit: cover;
+  object-position: top;
+}
+.engineering-cover img {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: top;
+}
+.label-output > a {
+  background: #fff;
+  padding: 20px;
+}
+@media (max-width: 700px) {
+  .label-output > a {
+    padding: 8px;
+  }
+  .engineering-preview figcaption {
+    font-size: 12px;
+  }
+}

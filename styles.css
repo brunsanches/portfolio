@@ -682,6 +682,11 @@ main {
 .more-projects {
   margin-top: 25px;
 }
+.barber-preview img {
+  aspect-ratio: 8 / 5;
+  object-fit: cover;
+  object-position: top;
+}
 .label-preview {
   padding: 25px;
   background: var(--preview-dark);
