@@ -11,6 +11,7 @@ const mime = {
   ".svg": "image/svg+xml",
   ".jpg": "image/jpeg",
   ".png": "image/png",
+  ".webp": "image/webp",
   ".ttf": "font/ttf",
   ".pdf": "application/pdf",
   ".webmanifest": "application/manifest+json",
