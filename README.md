@@ -35,6 +35,9 @@ Os testes geram o build, iniciam um servidor em porta livre e verificam a págin
 - `index.html`: textos, links e estudos de caso dos projetos.
 - `saneducoin.html`: história detalhada do Saneducoin, reconhecimento Top 3, galeria e matérias.
 - `eleven-brain.html`: história do hackathon na USP, construção em equipe, telas e funcionamento do protótipo jurídico.
+- `gerador-etiquetas.html`: primeira automação de uma tarefa real, resultado de mais de 4.000 etiquetas e funcionamento do programa em Python.
+- `erp-barbearia.html`: projeto acadêmico na UNICID, modelo SQL Server, telas do site e participação de Bruno como líder e responsável pelo diário de bordo do front-end.
+- `project-cases.css`: apresentação das imagens e ajustes dos estudos de caso de automação e ERP.
 - `eleven-brain.css`: painel do evento, galeria horizontal e seções específicas desse estudo de caso.
 - `case-study.css`: layout responsivo da página detalhada do projeto.
 - `styles.css`: tokens de cor, tipografia, layout e breakpoints.
@@ -66,6 +69,14 @@ A participação de Bruno é apresentada como construção em equipe, sem invent
 ## Reconhecimento da Saint Paul
 
 O nome da Saint Paul Escola de Negócios aponta para o [site oficial da instituição](https://www.saintpaul.com.br/), como solicitado por Bruno. O reconhecimento citado tem como fonte o [ranking original do Financial Times](https://rankings.ft.com/schools/533/saint-paul-escola-de-negocios/rankings/2636/executive-education-open-2016/ranking-data): 59º lugar mundial em educação executiva, na categoria de programas abertos, em 2016. A [Época Negócios também registra o resultado](https://epocanegocios.globo.com/Carreira/noticia/2016/05/cinco-escolas-brasileiras-estao-entre-melhores-escolas-de-negocios-do-mundo-segundo-ft.html). O texto preserva categoria e ano; não apresenta esse resultado como posição atual nem como classificação do Carreira de Excelência.
+
+## Fontes do gerador de etiquetas e do ERP
+
+- [PDF Barcode Generator](https://github.com/brunsanches/pdf-barcode-generator): contexto do estágio, resultado de mais de 4.000 etiquetas, código Python e limites documentados. A imagem e o GIF são demonstrações do repositório com dados fictícios; não expõem a base do estágio.
+- [ERP Barbearia · Estúdio XXI](https://github.com/brunsanches/erp-barbearia-barberstudioXXI): trabalho em grupo da UNICID, com 32 tabelas, 52 chaves estrangeiras e 10 páginas HTML/CSS. As capturas vêm das evidências do próprio front-end, convertidas para WebP.
+- [README do front-end e divisão de tarefas](https://github.com/brunsanches/erp-barbearia-barberstudioXXI/blob/main/site/README.md): registra Bruno como líder e responsável pelo diário de bordo. A página preserva o crédito coletivo; não atribui todo o banco ou site a ele.
+
+O ERP é um projeto acadêmico com informações fictícias. O front-end e o banco são independentes: não há integração, autenticação real ou persistência no site. Os estudos de caso compartilham os componentes de `case-study.css` e `eleven-brain.css`, sem dependências novas.
 
 ## Publicação
 
