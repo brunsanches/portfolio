@@ -6,6 +6,12 @@ let server;
 let base;
 let html;
 const pages = new Map();
+const caseStudies = [
+  "saneducoin.html",
+  "eleven-brain.html",
+  "gerador-etiquetas.html",
+  "erp-barbearia.html",
+];
 
 before(async () => {
   execFileSync(process.execPath, ["build.mjs"]);
@@ -29,7 +35,8 @@ before(async () => {
   });
   html = await (await fetch(base)).text();
   pages.set("/", html);
-  for (const path of ["/saneducoin.html", "/eleven-brain.html"]) {
+  for (const file of caseStudies) {
+    const path = `/${file}`;
     const story = await fetch(base + path);
     assert.equal(story.status, 200, `Missing case study: ${path}`);
     assert.match(story.headers.get("content-type"), /text\/html/);
@@ -103,7 +110,7 @@ test("manifest icons are available without external services", async () => {
 });
 
 test("case studies are linked from the portfolio and return to it", () => {
-  for (const path of ["saneducoin.html", "eleven-brain.html"]) {
+  for (const path of caseStudies) {
     assert.ok(html.includes(`href="./${path}"`));
     assert.match(pages.get(`/${path}`), /href="\.\/index\.html#projetos"/);
   }
