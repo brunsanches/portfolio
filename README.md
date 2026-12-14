@@ -30,6 +30,8 @@ Os testes geram o build, iniciam um servidor em porta livre e verificam a págin
 
 - `index.html`: textos, links e estudos de caso dos projetos.
 - `saneducoin.html`: história detalhada do Saneducoin, reconhecimento Top 3, galeria e matérias.
+- `eleven-brain.html`: história do hackathon na USP, construção em equipe, telas e funcionamento do protótipo jurídico.
+- `eleven-brain.css`: painel do evento, galeria horizontal e seções específicas desse estudo de caso.
 - `case-study.css`: layout responsivo da página detalhada do projeto.
 - `styles.css`: tokens de cor, tipografia, layout e breakpoints.
 - `app.js`: menu móvel e seção ativa na navegação, sem serviços externos.
@@ -45,6 +47,14 @@ As imagens dos projetos vêm dos próprios repositórios de Bruno: telas do Sane
 - [Repost do Na Prática no LinkedIn](https://www.linkedin.com/posts/napraticaorg_activity-7531787822052225024-MJbu): repercussão do relato de Bruno, apresentada separadamente das reportagens.
 
 O Top 3 se refere aos Saltos (projetos) de destaque, não a uma classificação geral dos alunos. Os números de participantes e cidades se referem à edição do programa, não à adoção do aplicativo. As quatro capturas vêm do MVP atual no repositório público do Saneducoin; recursos demonstrativos são identificados no texto.
+
+## Fontes do Eleven Brain
+
+- [Repositório público do Eleven Brain](https://github.com/brunsanches/Eleven_Brain): origem, entrega do MVP na AWS, demonstração e funcionamento. A página distingue a entrega no hackathon da evolução do repositório depois do evento.
+- [Página oficial do BLIS II, organizada pelo Sanfran iLab](https://luma.com/jq77w76b): data, local, desafio de engenharia de contexto e programação do evento.
+- As imagens e o GIF vêm da demonstração pública em `docs/assets/demo.gif` no repositório do projeto; não são uma nova gravação de testes. O GIF só abre quando o visitante escolhe o link, sem animação automática na página.
+
+A participação de Bruno é apresentada como construção em equipe, sem inventar uma divisão individual de tarefas ou premiação. O protótipo usa dados fictícios, não prevê decisões judiciais e mantém a revisão humana. Os botões de contato das páginas abrem a composição do Gmail com `brunosanches0816@gmail.com` preenchido, mantendo alternativa `mailto:` para outros aplicativos.
 
 ## Reconhecimento da Saint Paul
 

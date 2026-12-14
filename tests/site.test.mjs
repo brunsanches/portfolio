@@ -29,14 +29,12 @@ before(async () => {
   });
   html = await (await fetch(base)).text();
   pages.set("/", html);
-  const story = await fetch(`${base}/saneducoin.html`);
-  assert.equal(
-    story.status,
-    200,
-    "The case study must be included in the production build",
-  );
-  assert.match(story.headers.get("content-type"), /text\/html/);
-  pages.set("/saneducoin.html", await story.text());
+  for (const path of ["/saneducoin.html", "/eleven-brain.html"]) {
+    const story = await fetch(base + path);
+    assert.equal(story.status, 200, `Missing case study: ${path}`);
+    assert.match(story.headers.get("content-type"), /text\/html/);
+    pages.set(path, await story.text());
+  }
 });
 
 after(() => server?.kill());
@@ -104,12 +102,11 @@ test("manifest icons are available without external services", async () => {
     assert.doesNotMatch(document, /<script[^>]+src="https?:/);
 });
 
-test("case study is linked from the portfolio and returns to it", () => {
-  assert.match(html, /href="\.\/saneducoin\.html"/);
-  assert.match(
-    pages.get("/saneducoin.html"),
-    /href="\.\/index\.html#projetos"/,
-  );
+test("case studies are linked from the portfolio and return to it", () => {
+  for (const path of ["saneducoin.html", "eleven-brain.html"]) {
+    assert.ok(html.includes(`href="./${path}"`));
+    assert.match(pages.get(`/${path}`), /href="\.\/index\.html#projetos"/);
+  }
 });
 
 test("server supports HEAD and rejects missing paths and writes", async () => {

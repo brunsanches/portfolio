@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101720" />
+    <meta
+      name="description"
+      content="Eleven Brain: a história do protótipo de gestão de conhecimento jurídico desenvolvido em equipe por Bruno Sanches no hackathon BLIS II, na Faculdade de Direito da USP."
+    />
+    <meta
+      property="og:title"
+      content="Eleven Brain — Hackathon na USP | Bruno Sanches"
+    />
+    <meta
+      property="og:description"
+      content="Da ideia ao MVP publicado na AWS: história, telas reais, contexto verificável e trabalho em equipe no hackathon jurídico BLIS II."
+    />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="pt_BR" />
+    <title>Eleven Brain — Hackathon na USP | Bruno Sanches</title>
+    <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./assets/icon-192.png" />
+    <link
+      rel="manifest"
+      href="./site.webmanifest"
+      crossorigin="use-credentials"
+    />
+    <link
+      rel="preload"
+      href="./assets/inter.ttf"
+      as="font"
+      type="font/ttf"
+      crossorigin
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./case-study.css" />
+    <link rel="stylesheet" href="./eleven-brain.css" />
+  </head>
+  <body class="case-page eleven-page">
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <header class="case-header">
+      <a
+        class="monogram"
+        href="./index.html"
+        aria-label="Bruno Sanches, voltar ao portfólio"
+        >BS<span>.</span></a
+      >
+      <a class="case-back" href="./index.html#projetos"
+        ><span aria-hidden="true">←</span> Voltar ao portfólio</a
+      >
+    </header>
+    <main id="conteudo" class="case-main">
+      <section class="case-hero" aria-labelledby="case-title">
+        <p class="eyebrow">BRUNO SANCHES / ESTUDO DE CASO / 2026</p>
+        <div class="case-hero-grid">
+          <div>
+            <h1 id="case-title">Eleven Brain<span>.</span></h1>
+            <p class="case-subtitle">
+              Um hackathon na USP.<br />Um protótipo para
+              <strong>preservar o conhecimento jurídico.</strong>
+            </p>
+            <p class="case-lead">
+              Participei da equipe que criou um hub de conhecimento para apoiar
+              a triagem de demandas e a revisão de minutas do Departamento
+              Jurídico XI de Agosto. Da ideia à demonstração: um MVP publicado
+              na AWS e apresentado no pitch final do BLIS II.
+            </p>
+            <div class="case-actions">
+              <a class="case-primary" href="#produto"
+                >Conhecer o protótipo <span aria-hidden="true">↓</span></a
+              >
+              <a
+                href="https://github.com/brunsanches/Eleven_Brain"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Ver código e documentação <span aria-hidden="true">↗</span></a
+              >
+            </div>
+          </div>
+          <aside class="case-event" aria-label="Contexto do hackathon">
+            <p class="small-label">BLIS II / SANFRAN ILAB</p>
+            <p class="event-location">USP<span>Faculdade de Direito</span></p>
+            <h2>Engenharia de contexto e gestão do conhecimento jurídico.</h2>
+            <dl class="event-details">
+              <div>
+                <dt>Quando</dt>
+                <dd>
+                  <time datetime="2026-12-05">5 de dezembro de 2026</time>
+                </dd>
+              </div>
+              <div>
+                <dt>A entrega</dt>
+                <dd>Protótipo e pitch em equipe</dd>
+              </div>
+            </dl>
+            <a
+              href="https://luma.com/jq77w76b"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Conhecer o evento <span aria-hidden="true">↗</span></a
+            >
+          </aside>
+        </div>
+        <dl class="case-facts">
+          <div>
+            <dt>Minha participação</dt>
+            <dd>Construção do MVP em equipe</dd>
+          </div>
+          <div>
+            <dt>O problema</dt>
+            <dd>Preservar o conhecimento entre equipes</dd>
+          </div>
+          <div>
+            <dt>A solução</dt>
+            <dd>Casos, orientações e fontes conectadas</dd>
+          </div>
+          <div>
+            <dt>A entrega</dt>
+            <dd>MVP na AWS e apresentação final</dd>
+          </div>
+        </dl>
+      </section>
+      <nav class="story-nav" aria-label="Conteúdo do estudo de caso">
+        <a href="#historia">A origem</a><a href="#construcao">A construção</a
+        ><a href="#produto">As telas</a
+        ><a href="#funcionamento">Como funciona</a
+        ><a href="#aprendizados">Aprendizados</a><a href="#fontes">Fontes</a>
+      </nav>
+      <section
+        id="historia"
+        class="story-section"
+        aria-labelledby="history-title"
+      >
+        <div class="story-heading">
+          <p class="eyebrow">01 / A ORIGEM</p>
+          <h2 id="history-title">
+            Quando as pessoas mudam,<br />o conhecimento precisa ficar.
+          </h2>
+        </div>
+        <div class="story-prose">
+          <p>
+            A ideia do Eleven Brain surgiu durante minha participação no segundo
+            BLIS, o hackathon jurídico do Sanfran iLab, na Faculdade de Direito
+            da USP. O desafio do evento era transformar informações dispersas em
+            contexto que pudesse ser encontrado, compreendido e utilizado.
+          </p>
+          <p>
+            Nossa equipe olhou para um problema do Departamento Jurídico XI de
+            Agosto: a cada troca de estagiários, parte do conhecimento acumulado
+            nos atendimentos pode se perder. Não basta guardar documentos; é
+            preciso conseguir recuperar os fatos, os cuidados e as orientações
+            que fizeram diferença em cada demanda.
+          </p>
+          <blockquote>
+            <p>“E se o conhecimento do DJ estivesse vivo?”</p>
+            <cite
+              >Pergunta que guiou a equipe, registrada na documentação do
+              projeto.</cite
+            >
+          </blockquote>
+          <p>
+            Essa pergunta deu origem ao
+            <strong>Eleven Brain, o “Cérebro do DJ”</strong>: um protótipo que
+            aproxima o histórico de casos da pessoa que precisa analisar uma
+            nova demanda, sem retirar da equipe jurídica a responsabilidade pela
+            avaliação.
+          </p>
+        </div>
+      </section>
+      <section
+        id="construcao"
+        class="story-section"
+        aria-labelledby="build-title"
+      >
+        <div class="story-heading">
+          <p class="eyebrow">02 / DA IDEIA À ENTREGA</p>
+          <h2 id="build-title">
+            Uma construção coletiva.<br /><span
+              >Um protótipo para demonstrar.</span
+            >
+          </h2>
+        </div>
+        <div class="story-prose">
+          <p>
+            Participei da construção do MVP em equipe. Durante o hackathon,
+            transformamos o problema em um fluxo de trabalho: cadastrar a
+            demanda, recuperar casos semelhantes, reunir orientações e apoiar a
+            revisão de uma minuta.
+          </p>
+          <p>
+            O resultado foi um protótipo publicado na AWS e apresentado no pitch
+            final. O repositório público reúne essa entrega e a evolução do
+            projeto depois do evento, com código, documentação e uma
+            demonstração gravada.
+          </p>
+        </div>
+        <ol class="build-timeline">
+          <li>
+            <span class="timeline-index" aria-hidden="true">01</span>
+            <h3>Escolher um problema concreto</h3>
+            <p>
+              Continuidade do conhecimento jurídico, especialmente quando as
+              pessoas responsáveis pelos atendimentos mudam.
+            </p>
+          </li>
+          <li>
+            <span class="timeline-index" aria-hidden="true">02</span>
+            <h3>Organizar o contexto</h3>
+            <p>
+              Relacionar casos, fatos, documentos e orientações para que cada
+              sugestão tenha uma origem que possa ser conferida.
+            </p>
+          </li>
+          <li>
+            <span class="timeline-index" aria-hidden="true">03</span>
+            <h3>Construir e apresentar</h3>
+            <p>
+              Colocar o MVP na AWS e demonstrar a proposta no encerramento do
+              hackathon, como uma entrega de equipe.
+            </p>
+          </li>
+        </ol>
+        <div class="product-context">
+          <div>
+            <h3>Minha participação</h3>
+            <p>
+              Integrei a equipe de desenvolvimento do protótipo no BLIS II. Este
+              é um projeto coletivo: a história da entrega passa pela
+              colaboração entre os participantes, não por uma construção
+              individual.
+            </p>
+          </div>
+          <div>
+            <h3>O foco do projeto</h3>
+            <p>
+              Não criar apenas mais um chat. O centro da solução é recuperar
+              contexto relevante e mostrar as fontes que sustentam cada
+              orientação, para que a equipe possa conferir antes de agir.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section
+        id="produto"
+        class="story-section product-section"
+        aria-labelledby="product-title"
+      >
+        <div class="story-heading">
+          <p class="eyebrow">03 / O PROTÓTIPO EM TELAS</p>
+          <h2 id="product-title">
+            Do histórico de casos<br /><span>à revisão com contexto.</span>
+          </h2>
+          <p>
+            Capturas reais da demonstração pública do projeto, com dados
+            fictícios. Clique em uma tela para ampliá-la.
+          </p>
+        </div>
+        <div class="screen-gallery landscape-gallery">
+          <figure>
+            <a
+              href="./assets/eleven-brain.webp"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Ampliar painel do Eleven Brain (nova aba)"
+              ><img
+                src="./assets/eleven-brain.webp"
+                alt="Painel do Eleven Brain com situações dos casos, demandas recentes e distribuição por área, usando dados fictícios"
+                width="1100"
+                height="619"
+                loading="lazy"
+            /></a>
+            <figcaption>
+              <span>01 / ACOMPANHAR</span>
+              <h3>Painel de demandas</h3>
+              <p>
+                Visão dos casos em triagem, em andamento e concluídos, com
+                acesso ao histórico e aos responsáveis.
+              </p>
+            </figcaption>
+          </figure>
+          <figure>
+            <a
+              href="./assets/eleven-brain-casos.webp"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Ampliar busca de casos semelhantes do Eleven Brain (nova aba)"
+              ><img
+                src="./assets/eleven-brain-casos.webp"
+                alt="Casos semelhantes recuperados pelo Eleven Brain com fatos, documentos e explicação dos motivos de recuperação"
+                width="800"
+                height="500"
+                loading="lazy"
+            /></a>
+            <figcaption>
+              <span>02 / RECUPERAR</span>
+              <h3>Casos semelhantes, com explicação</h3>
+              <p>
+                O sistema mostra os registros encontrados e por que cada caso é
+                relevante para a demanda.
+              </p>
+            </figcaption>
+          </figure>
+          <figure>
+            <a
+              href="./assets/eleven-brain-revisao.webp"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Ampliar revisão de minuta no Eleven Brain (nova aba)"
+              ><img
+                src="./assets/eleven-brain-revisao.webp"
+                alt="Revisão de uma minuta fictícia com apontamentos de lacunas, inconsistências e referências às orientações de origem"
+                width="800"
+                height="500"
+                loading="lazy"
+            /></a>
+            <figcaption>
+              <span>03 / CONFERIR</span>
+              <h3>Revisão de minuta</h3>
+              <p>
+                Apontamentos sobre lacunas e inconsistências para a equipe
+                conferir, acompanhados das fontes.
+              </p>
+            </figcaption>
+          </figure>
+          <figure>
+            <a
+              href="./assets/eleven-brain-indicadores.webp"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Ampliar indicadores descritivos do Eleven Brain (nova aba)"
+              ><img
+                src="./assets/eleven-brain-indicadores.webp"
+                alt="Indicadores do acervo fictício com distribuição de resultados e frequência de documentos, sem previsão de vitória"
+                width="800"
+                height="500"
+                loading="lazy"
+            /></a>
+            <figcaption>
+              <span>04 / ENTENDER</span>
+              <h3>Indicadores do acervo</h3>
+              <p>
+                Resultados anteriores e frequência de documentos ajudam a
+                observar o histórico, sem prever decisões.
+              </p>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="demo-link-panel">
+          <div>
+            <h3>Veja a sequência da demonstração</h3>
+            <p>
+              Prévia acelerada em 4×, extraída do vídeo do MVP publicado na AWS.
+            </p>
+          </div>
+          <a
+            class="inline-link"
+            href="./assets/eleven-brain-demo.gif"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Abrir demonstração animada <span aria-hidden="true">↗</span></a
+          >
+        </div>
+      </section>
+      <section
+        id="funcionamento"
+        class="story-section"
+        aria-labelledby="flow-title"
+      >
+        <div class="story-heading">
+          <p class="eyebrow">04 / COMO FUNCIONA</p>
+          <h2 id="flow-title">
+            Primeiro, contexto.<br /><span>Depois, a sugestão.</span>
+          </h2>
+          <p>
+            A busca não depende de IA generativa. A IA é uma camada opcional de
+            redação, não a fonte dos fatos.
+          </p>
+        </div>
+        <ol class="flow-steps">
+          <li>
+            <span aria-hidden="true">01</span>
+            <h3>Registrar a demanda</h3>
+            <p>
+              Área, fatos, documentos apresentados ou pendentes e responsáveis
+              organizam a entrada do caso.
+            </p>
+          </li>
+          <li>
+            <span aria-hidden="true">02</span>
+            <h3>Recuperar o histórico</h3>
+            <p>
+              Regras de comparação buscam casos semelhantes no SQLite e explicam
+              a pontuação dos resultados.
+            </p>
+          </li>
+          <li>
+            <span aria-hidden="true">03</span>
+            <h3>Reunir orientações com fontes</h3>
+            <p>
+              O sistema sugere documentos a solicitar e pontos a conferir. Com
+              Amazon Bedrock habilitado, as referências geradas são validadas no
+              servidor.
+            </p>
+          </li>
+          <li>
+            <span aria-hidden="true">04</span>
+            <h3>Manter a revisão humana</h3>
+            <p>
+              A equipe jurídica avalia o contexto e os apontamentos. O protótipo
+              não decide nem protocola documentos.
+            </p>
+          </li>
+        </ol>
+        <div class="product-context">
+          <div>
+            <h3>Treinamento com o Simulador de Juiz</h3>
+            <p>
+              Um recurso educacional faz perguntas críticas sobre os fatos e
+              documentos do caso. Ele ajuda a preparar a discussão, sem prever
+              decisões ou a chance de ganhar uma ação.
+            </p>
+          </div>
+          <div>
+            <h3>O limite da entrega</h3>
+            <p>
+              É um protótipo acadêmico com registros, pessoas e documentos
+              fictícios. Demonstra a proposta, mas não substitui a análise de
+              profissionais nem representa um sistema pronto para uso jurídico
+              real.
+            </p>
+          </div>
+        </div>
+        <div class="product-links">
+          <ul class="tech-tags" aria-label="Tecnologias do Eleven Brain">
+            <li>Python</li>
+            <li>FastAPI</li>
+            <li>SQLite</li>
+            <li>HTML, CSS e JavaScript</li>
+            <li>AWS</li>
+            <li>Amazon Bedrock</li>
+          </ul>
+          <a
+            class="inline-link"
+            href="https://github.com/brunsanches/Eleven_Brain/blob/main/docs/CONTRATO_API.md"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Ler a documentação técnica <span aria-hidden="true">↗</span></a
+          >
+        </div>
+      </section>
+      <section
+        id="aprendizados"
+        class="story-section"
+        aria-labelledby="learning-title"
+      >
+        <div class="story-heading">
+          <p class="eyebrow">05 / O QUE ESSA EXPERIÊNCIA REPRESENTA</p>
+          <h2 id="learning-title">
+            Tecnologia aplicada.<br /><span>Construção em equipe.</span>
+          </h2>
+        </div>
+        <div class="learning-grid">
+          <article>
+            <span class="small-label">PROBLEMA ANTES DA FERRAMENTA</span>
+            <h3>Partir de uma necessidade real</h3>
+            <p>
+              O objetivo não era usar IA por usar. Era preservar conhecimento e
+              facilitar a consulta ao que a equipe já tinha aprendido.
+            </p>
+          </article>
+          <article>
+            <span class="small-label">DADOS + CONTEXTO</span>
+            <h3>Tornar as fontes visíveis</h3>
+            <p>
+              Organizar informações e permitir que as sugestões sejam conferidas
+              faz parte do produto, não é apenas um detalhe técnico.
+            </p>
+          </article>
+          <article>
+            <span class="small-label">DA IDEIA À DEMONSTRAÇÃO</span>
+            <h3>Entregar algo que pode ser mostrado</h3>
+            <p>
+              Participar de um hackathon conecta colaboração, escolhas de
+              escopo, desenvolvimento e apresentação de uma solução.
+            </p>
+          </article>
+        </div>
+      </section>
+      <section
+        id="fontes"
+        class="story-section"
+        aria-labelledby="sources-title"
+      >
+        <div class="story-heading">
+          <p class="eyebrow">06 / PARA IR ALÉM</p>
+          <h2 id="sources-title">O projeto e o evento,<br />nas fontes.</h2>
+          <p>
+            Código e demonstração do Eleven Brain, além do contexto publicado
+            pela organização do hackathon.
+          </p>
+        </div>
+        <a
+          class="press-card"
+          href="https://github.com/brunsanches/Eleven_Brain"
+          target="_blank"
+          rel="noopener noreferrer"
+          ><div class="press-meta">
+            <span>REPOSITÓRIO PÚBLICO / GITHUB</span>
+          </div>
+          <h3>Eleven Brain: origem, demonstração e implementação</h3>
+          <p>
+            A documentação do projeto conta a origem no hackathon e descreve os
+            recursos, o fluxo de contexto, a integração opcional com IA e os
+            limites do protótipo.
+          </p>
+          <span class="press-read"
+            >Explorar o repositório <span aria-hidden="true">↗</span></span
+          ></a
+        >
+        <a
+          class="press-card"
+          href="https://luma.com/jq77w76b"
+          target="_blank"
+          rel="noopener noreferrer"
+          ><div class="press-meta">
+            <span>EVENTO / SANFRAN ILAB</span
+            ><time datetime="2026-12-05">5 de dezembro de 2026</time>
+          </div>
+          <h3>Hackathon BLIS II — Building the Brazilian Ontology for Law</h3>
+          <p>
+            A página oficial do evento registra o desafio de engenharia de
+            contexto e gestão do conhecimento jurídico, a realização na
+            Faculdade de Direito da USP e a programação de construção e
+            demonstração dos protótipos.
+          </p>
+          <span class="press-read"
+            >Conhecer o evento <span aria-hidden="true">↗</span></span
+          ></a
+        >
+      </section>
+      <section class="case-contact" aria-labelledby="case-contact-title">
+        <p class="eyebrow">DADOS + SOFTWARE + PROBLEMAS REAIS</p>
+        <h2 id="case-contact-title">
+          Da ideia à entrega.<br /><span
+            >Vamos conversar sobre o próximo desafio?</span
+          >
+        </h2>
+        <p>
+          Busco oportunidades em Dados, BI e Analytics, conectando organização
+          da informação, desenvolvimento e visão de produto.
+        </p>
+        <div class="case-actions">
+          <a
+            class="case-primary"
+            href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=brunosanches0816%40gmail.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Enviar pelo Gmail <span aria-hidden="true">↗</span></a
+          >
+          <a href="mailto:brunosanches0816@gmail.com"
+            >Outro app de e-mail <span aria-hidden="true">↗</span></a
+          >
+          <a href="./saneducoin.html"
+            >Conhecer o Saneducoin <span aria-hidden="true">→</span></a
+          >
+        </div>
+      </section>
+    </main>
+    <footer class="case-footer">
+      <span>© 2026 Bruno Sanches</span
+      ><a href="./index.html#projetos"
+        >Voltar ao portfólio <span aria-hidden="true">←</span></a
+      >
+    </footer>
+  </body>
+</html>

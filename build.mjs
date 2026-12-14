@@ -4,8 +4,10 @@ await mkdir("dist");
 for (const file of [
   "index.html",
   "saneducoin.html",
+  "eleven-brain.html",
   "styles.css",
   "case-study.css",
+  "eleven-brain.css",
   "app.js",
   "site.webmanifest",
   "assets",
