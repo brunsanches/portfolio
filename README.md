@@ -1,2 +1,69 @@
-# portfolio
-Portfólio pessoal de Bruno Sanches — dados, produtos e histórias.
+# Bruno Sanches — Dados, BI e Automação
+
+Portfólio pessoal de Bruno Sanches — dados, produtos e histórias. Em português, com apresentação, projetos, experiência, formação e currículo para download. Layout responsivo com navegação lateral no desktop, menu móvel, indicação da seção atual, detalhes de projetos, navegação por teclado e respeito à preferência por movimento reduzido.
+
+## Direção visual
+
+Apresentação técnica com fundo escuro, tipografia Inter e verde discreto. Referências de organização: [Brittany Chiang](https://brittanychiang.com), pela navegação e hierarquia de experiência, e [Alex Freberg](https://alextheanalyst.github.io/), pelo foco em projetos de dados e links para implementação. Layout e conteúdo escritos para Bruno, sem reutilizar código ou textos dessas pessoas.
+
+## Executar
+
+Requer Node.js 22 ou superior. Não há dependências para instalar.
+
+```sh
+npm run build
+npm start
+```
+
+Abra http://localhost:3000. A porta pode ser alterada com `PORT=3001 npm start`.
+
+## Verificar
+
+```sh
+npm run check
+npm test
+```
+
+Os testes geram o build, iniciam um servidor em porta livre e verificam a página, destinos internos, assets, currículo, manifest e respostas HTTP.
+
+## Editar conteúdo
+
+- `index.html`: textos, links e estudos de caso dos projetos.
+- `saneducoin.html`: história detalhada do Saneducoin, reconhecimento Top 3, galeria e matérias.
+- `eleven-brain.html`: história do hackathon na USP, construção em equipe, telas e funcionamento do protótipo jurídico.
+- `eleven-brain.css`: painel do evento, galeria horizontal e seções específicas desse estudo de caso.
+- `case-study.css`: layout responsivo da página detalhada do projeto.
+- `styles.css`: tokens de cor, tipografia, layout e breakpoints.
+- `app.js`: menu móvel e seção ativa na navegação, sem serviços externos.
+- `assets/bruno-sanches-curriculo.pdf`: currículo fornecido por Bruno.
+- `assets/bruno-sanches.jpg`: foto do perfil público de Bruno no GitHub.
+
+As imagens dos projetos vêm dos próprios repositórios de Bruno: telas do Saneducoin, frame da demonstração do Eleven Brain e etiquetas com dados fictícios. A automação da V.tal é descrita somente de forma genérica.
+
+## Fontes do Saneducoin
+
+- [Saltos de destaque de setembro de 2026 — Na Prática, 1/12/2026](https://napratica.org.br/noticias/estes-sao-os-melhores-saltos-do-carreira-de-excelencia-de-setembro-de-2026): menciona Bruno e o Saneducoin, a origem aos 16 anos, o MVP no Lovable, custo zero, feedbacks e os três projetos reconhecidos.
+- [Cobertura do curso — Na Prática, 21/9/2026](https://napratica.org.br/noticias/carreira-de-excelencia-reune-mais-de-960-alunos-em-20-cidades-de-todas-as-regioes-do-brasil): traz o depoimento de Bruno e registra mais de 960 participantes em 20 cidades. Não é uma segunda matéria sobre o Saneducoin.
+- [Repost do Na Prática no LinkedIn](https://www.linkedin.com/posts/napraticaorg_activity-7531787822052225024-MJbu): repercussão do relato de Bruno, apresentada separadamente das reportagens.
+
+O Top 3 se refere aos Saltos (projetos) de destaque, não a uma classificação geral dos alunos. Os números de participantes e cidades se referem à edição do programa, não à adoção do aplicativo. As quatro capturas vêm do MVP atual no repositório público do Saneducoin; recursos demonstrativos são identificados no texto.
+
+## Fontes do Eleven Brain
+
+- [Repositório público do Eleven Brain](https://github.com/brunsanches/Eleven_Brain): origem, entrega do MVP na AWS, demonstração e funcionamento. A página distingue a entrega no hackathon da evolução do repositório depois do evento.
+- [Página oficial do BLIS II, organizada pelo Sanfran iLab](https://luma.com/jq77w76b): data, local, desafio de engenharia de contexto e programação do evento.
+- As imagens e o GIF vêm da demonstração pública em `docs/assets/demo.gif` no repositório do projeto; não são uma nova gravação de testes. O GIF só abre quando o visitante escolhe o link, sem animação automática na página.
+
+A participação de Bruno é apresentada como construção em equipe, sem inventar uma divisão individual de tarefas ou premiação. O protótipo usa dados fictícios, não prevê decisões judiciais e mantém a revisão humana. Os botões de contato das páginas abrem a composição do Gmail com `brunosanches0816@gmail.com` preenchido, mantendo alternativa `mailto:` para outros aplicativos.
+
+## Reconhecimento da Saint Paul
+
+O nome da Saint Paul Escola de Negócios aponta para o [ranking original do Financial Times](https://rankings.ft.com/schools/533/saint-paul-escola-de-negocios/rankings/2636/executive-education-open-2016/ranking-data): 59º lugar mundial em educação executiva, na categoria de programas abertos, em 2016. A [Época Negócios também registra o resultado](https://epocanegocios.globo.com/Carreira/noticia/2016/05/cinco-escolas-brasileiras-estao-entre-melhores-escolas-de-negocios-do-mundo-segundo-ft.html). O texto preserva categoria e ano; não apresenta esse resultado como posição atual nem como classificação do Carreira de Excelência.
+
+## Publicação
+
+`dist/` é um site estático e pode ser publicado em GitHub Pages ou qualquer hospedagem estática. O workflow de Pages publica após push em `main` e também permite execução manual. No GitHub, selecione **Settings → Pages → Source: GitHub Actions**.
+
+Para um Devin App, execute o servidor de produção acima e registre a porta 3000. O App depende da sessão gerenciadora: visitas podem acordá-la enquanto dorme; arquivar ou encerrar a sessão deixa o App offline. GitHub Pages, quando ativado, não depende da VM.
+
+Não há analytics, cookies, backend, cadastro, chave de API ou service worker. A fonte Inter é distribuída localmente sob a licença SIL Open Font License, incluída em `assets/OFL-Inter.txt`.
