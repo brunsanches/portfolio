@@ -12,6 +12,7 @@ const mime = {
   ".jpg": "image/jpeg",
   ".png": "image/png",
   ".webp": "image/webp",
+  ".gif": "image/gif",
   ".ttf": "font/ttf",
   ".pdf": "application/pdf",
   ".webmanifest": "application/manifest+json",
