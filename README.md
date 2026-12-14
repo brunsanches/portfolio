@@ -1,6 +1,6 @@
 # Bruno Sanches — Dados, BI e Automação
 
-Portfólio pessoal, em português, com apresentação, projetos, experiência, formação e currículo para download. Layout responsivo com navegação lateral no desktop, menu móvel, indicação da seção atual, detalhes de projetos, navegação por teclado e respeito à preferência por movimento reduzido.
+Portfólio pessoal de Bruno Sanches — dados, produtos e histórias. Em português, com apresentação, projetos, experiência, formação e currículo para download. Layout responsivo com navegação lateral no desktop, menu móvel, indicação da seção atual, detalhes de projetos, navegação por teclado e respeito à preferência por movimento reduzido.
 
 ## Direção visual
 
