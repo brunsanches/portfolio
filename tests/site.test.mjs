@@ -150,6 +150,25 @@ test("company names link to their official sites in new tabs", () => {
   }
 });
 
+test("contact section keeps all contact links together", () => {
+  const contact = html.match(/<section\s+id="contato"[\s\S]+?<\/section>/)?.[0];
+  assert.ok(contact);
+  const actions = contact.match(
+    /<div class="contact-actions">([\s\S]+?<\/div>)\s*<\/div>/,
+  )?.[1];
+  assert.ok(actions);
+  assert.deepEqual(
+    [...actions.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map((match) => match[1]),
+    [
+      "https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=brunosanches0816%40gmail.com",
+      "mailto:brunosanches0816@gmail.com",
+      "mailto:brunosanches0816@gmail.com",
+      "https://www.linkedin.com/in/bruno-dos-santos-sanches",
+      "https://github.com/brunsanches",
+    ],
+  );
+});
+
 test("server supports HEAD and rejects missing paths and writes", async () => {
   const head = await fetch(base, { method: "HEAD" });
   assert.equal(head.status, 200);
