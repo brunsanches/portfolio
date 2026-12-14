@@ -6,6 +6,10 @@ Portfólio pessoal de Bruno Sanches — dados, produtos e histórias. Em portugu
 
 Apresentação técnica com fundo escuro, tipografia Inter e verde discreto. Referências de organização: [Brittany Chiang](https://brittanychiang.com), pela navegação e hierarquia de experiência, e [Alex Freberg](https://alextheanalyst.github.io/), pelo foco em projetos de dados e links para implementação. Layout e conteúdo escritos para Bruno, sem reutilizar código ou textos dessas pessoas.
 
+## Acesso público
+
+[brunsanches.github.io/portfolio](https://brunsanches.github.io/portfolio/) — publicado no GitHub Pages, sem login e sem depender da sessão Devin.
+
 ## Executar
 
 Requer Node.js 22 ou superior. Não há dependências para instalar.
@@ -35,10 +39,13 @@ Os testes geram o build, iniciam um servidor em porta livre e verificam a págin
 - `case-study.css`: layout responsivo da página detalhada do projeto.
 - `styles.css`: tokens de cor, tipografia, layout e breakpoints.
 - `app.js`: menu móvel e seção ativa na navegação, sem serviços externos.
-- `assets/bruno-sanches-curriculo.pdf`: currículo fornecido por Bruno.
+- `assets/bruno-sanches-curriculo.pdf`: currículo visual com link clicável para o portfólio público.
+- `assets/bruno-sanches-curriculo-ats.pdf`: versão ATS com o mesmo link, sem cores e com texto selecionável.
 - `assets/bruno-sanches.jpg`: foto do perfil público de Bruno no GitHub.
 
 As imagens dos projetos vêm dos próprios repositórios de Bruno: telas do Saneducoin, frame da demonstração do Eleven Brain e etiquetas com dados fictícios. A automação da V.tal é descrita somente de forma genérica.
+
+Os dois currículos preservam o conteúdo, os links existentes e o layout das versões fornecidas por Bruno, com uma página cada. A foto do site usa suas cores naturais, sem filtro de dessaturação.
 
 ## Fontes do Saneducoin
 
@@ -58,12 +65,12 @@ A participação de Bruno é apresentada como construção em equipe, sem invent
 
 ## Reconhecimento da Saint Paul
 
-O nome da Saint Paul Escola de Negócios aponta para o [ranking original do Financial Times](https://rankings.ft.com/schools/533/saint-paul-escola-de-negocios/rankings/2636/executive-education-open-2016/ranking-data): 59º lugar mundial em educação executiva, na categoria de programas abertos, em 2016. A [Época Negócios também registra o resultado](https://epocanegocios.globo.com/Carreira/noticia/2016/05/cinco-escolas-brasileiras-estao-entre-melhores-escolas-de-negocios-do-mundo-segundo-ft.html). O texto preserva categoria e ano; não apresenta esse resultado como posição atual nem como classificação do Carreira de Excelência.
+O nome da Saint Paul Escola de Negócios aponta para o [site oficial da instituição](https://www.saintpaul.com.br/), como solicitado por Bruno. O reconhecimento citado tem como fonte o [ranking original do Financial Times](https://rankings.ft.com/schools/533/saint-paul-escola-de-negocios/rankings/2636/executive-education-open-2016/ranking-data): 59º lugar mundial em educação executiva, na categoria de programas abertos, em 2016. A [Época Negócios também registra o resultado](https://epocanegocios.globo.com/Carreira/noticia/2016/05/cinco-escolas-brasileiras-estao-entre-melhores-escolas-de-negocios-do-mundo-segundo-ft.html). O texto preserva categoria e ano; não apresenta esse resultado como posição atual nem como classificação do Carreira de Excelência.
 
 ## Publicação
 
 `dist/` é um site estático e pode ser publicado em GitHub Pages ou qualquer hospedagem estática. O workflow de Pages publica após push em `main` e também permite execução manual. No GitHub, selecione **Settings → Pages → Source: GitHub Actions**.
 
-Para um Devin App, execute o servidor de produção acima e registre a porta 3000. O App depende da sessão gerenciadora: visitas podem acordá-la enquanto dorme; arquivar ou encerrar a sessão deixa o App offline. GitHub Pages, quando ativado, não depende da VM.
+Para um Devin App, execute o servidor de produção acima e registre a porta 3000. O App depende da sessão gerenciadora: visitas podem acordá-la enquanto dorme; arquivar ou encerrar a sessão deixa o App offline. A publicação principal no GitHub Pages não depende da VM.
 
 Não há analytics, cookies, backend, cadastro, chave de API ou service worker. A fonte Inter é distribuída localmente sob a licença SIL Open Font License, incluída em `assets/OFL-Inter.txt`.
