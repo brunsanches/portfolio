@@ -116,6 +116,40 @@ test("case studies are linked from the portfolio and return to it", () => {
   }
 });
 
+test("company names link to their official sites in new tabs", () => {
+  const destinations = new Map([
+    ["V.tal", "https://vtal.com/"],
+    ["Academia Gaviões", "https://www.academiagavioes.com.br/"],
+    ["Sekai Distribuidora", "https://sekaidistribuidora.com.br/"],
+    ["Sekai", "https://sekaidistribuidora.com.br/"],
+  ]);
+  const expectedNames = [
+    [html, ["V.tal", "Academia Gaviões", "Sekai Distribuidora", "Sekai"]],
+    [pages.get("/gerador-etiquetas.html"), ["Sekai"]],
+  ];
+  for (const [document, names] of expectedNames) {
+    const linkedNames = new Set();
+    for (const [, attributes, name] of document.matchAll(
+      /<a\b([^>]*)>([^<]+)<\/a/g,
+    )) {
+      const company = name.trim();
+      if (!destinations.has(company)) continue;
+      assert.ok(
+        attributes.includes(`href="${destinations.get(company)}"`),
+        company,
+      );
+      assert.match(attributes, /\btarget="_blank"/, company);
+      const rel = attributes.match(/\brel="([^"]+)"/)?.[1].split(/\s+/);
+      assert.ok(
+        rel?.includes("noopener") && rel.includes("noreferrer"),
+        company,
+      );
+      linkedNames.add(company);
+    }
+    for (const name of names) assert.ok(linkedNames.has(name), name);
+  }
+});
+
 test("server supports HEAD and rejects missing paths and writes", async () => {
   const head = await fetch(base, { method: "HEAD" });
   assert.equal(head.status, 200);
