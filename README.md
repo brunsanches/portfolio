@@ -74,7 +74,7 @@ O nome da Saint Paul Escola de Negócios aponta para o [site oficial da institui
 
 - [PDF Barcode Generator](https://github.com/brunsanches/pdf-barcode-generator): contexto do estágio, resultado de mais de 4.000 etiquetas, código Python e limites documentados. A imagem e o GIF são demonstrações do repositório com dados fictícios; não expõem a base do estágio.
 - [ERP Barbearia · Estúdio XXI](https://github.com/brunsanches/erp-barbearia-barberstudioXXI): trabalho em grupo da UNICID, com 32 tabelas, 52 chaves estrangeiras e 10 páginas HTML/CSS. As capturas vêm das evidências do próprio front-end, convertidas para WebP.
-- [README do front-end e divisão de tarefas](https://github.com/brunsanches/erp-barbearia-barberstudioXXI/blob/main/site/README.md): registra Bruno como líder e responsável pelo diário de bordo. A página preserva o crédito coletivo; não atribui todo o banco ou site a ele.
+- [README do front-end e divisão de tarefas](https://github.com/brunsanches/erp-barbearia-barberstudioXXI/blob/master/site/README.md): registra Bruno como líder e responsável pelo diário de bordo. A página preserva o crédito coletivo; não atribui todo o banco ou site a ele.
 
 O ERP é um projeto acadêmico com informações fictícias. O front-end e o banco são independentes: não há integração, autenticação real ou persistência no site. Os estudos de caso compartilham os componentes de `case-study.css` e `eleven-brain.css`, sem dependências novas.
 
