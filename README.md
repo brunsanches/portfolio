@@ -46,6 +46,10 @@ As imagens dos projetos vêm dos próprios repositórios de Bruno: telas do Sane
 
 O Top 3 se refere aos Saltos (projetos) de destaque, não a uma classificação geral dos alunos. Os números de participantes e cidades se referem à edição do programa, não à adoção do aplicativo. As quatro capturas vêm do MVP atual no repositório público do Saneducoin; recursos demonstrativos são identificados no texto.
 
+## Reconhecimento da Saint Paul
+
+O nome da Saint Paul Escola de Negócios aponta para o [ranking original do Financial Times](https://rankings.ft.com/schools/533/saint-paul-escola-de-negocios/rankings/2636/executive-education-open-2016/ranking-data): 59º lugar mundial em educação executiva, na categoria de programas abertos, em 2016. A [Época Negócios também registra o resultado](https://epocanegocios.globo.com/Carreira/noticia/2016/05/cinco-escolas-brasileiras-estao-entre-melhores-escolas-de-negocios-do-mundo-segundo-ft.html). O texto preserva categoria e ano; não apresenta esse resultado como posição atual nem como classificação do Carreira de Excelência.
+
 ## Publicação
 
 `dist/` é um site estático e pode ser publicado em GitHub Pages ou qualquer hospedagem estática. O workflow de Pages publica após push em `main` e também permite execução manual. No GitHub, selecione **Settings → Pages → Source: GitHub Actions**.
