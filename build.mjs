@@ -3,7 +3,9 @@ await rm("dist", { recursive: true, force: true });
 await mkdir("dist");
 for (const file of [
   "index.html",
+  "saneducoin.html",
   "styles.css",
+  "case-study.css",
   "app.js",
   "site.webmanifest",
   "assets",

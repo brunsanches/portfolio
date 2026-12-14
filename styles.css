@@ -885,6 +885,98 @@ main {
 .page-footer a > span {
   margin-left: 8px;
 }
+.achievement-feature {
+  padding: 27px;
+  margin-bottom: 48px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius);
+}
+.achievement-feature .small-label {
+  color: var(--accent);
+  font-size: 8px;
+  letter-spacing: 1px;
+}
+.achievement-feature h2 {
+  font-size: 27px;
+  line-height: 1.45;
+  letter-spacing: -0.8px;
+  margin-top: 14px;
+  font-weight: 500;
+}
+.achievement-feature h2 span {
+  color: var(--accent);
+}
+.achievement-feature > p:not(.small-label) {
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.95;
+  margin-top: 14px;
+}
+.achievement-feature > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 13px;
+  font-size: 11px;
+  font-weight: 500;
+  margin-top: 19px;
+  line-height: 1.8;
+}
+.achievement-feature > a span {
+  color: var(--accent);
+  font-size: 17px;
+}
+.achievement-feature > a:hover {
+  color: var(--accent);
+}
+.case-study-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 15px;
+  font-size: 9px;
+  font-weight: 500;
+  color: var(--accent);
+  margin-top: 20px;
+}
+.case-study-nav:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.case-study-nav + .resume-link {
+  display: flex;
+  width: fit-content;
+  margin-top: 15px;
+}
+.project-actions .case-study-action {
+  color: var(--accent);
+}
+.about .highlights a {
+  color: var(--accent);
+}
+@media (max-width: 580px) {
+  .achievement-feature {
+    padding: 23px 20px;
+    margin-bottom: 36px;
+  }
+  .achievement-feature h2 {
+    font-size: 24px;
+    letter-spacing: -0.65px;
+  }
+  .achievement-feature .small-label {
+    font-size: 7px;
+  }
+  .achievement-feature > p:not(.small-label) {
+    font-size: 11px;
+  }
+  .achievement-feature > a {
+    font-size: 10px;
+  }
+  .case-study-nav {
+    font-size: 10px;
+    margin-top: 20px;
+  }
+}
 @media (min-width: 1500px) {
   .portfolio-layout {
     width: 1200px;

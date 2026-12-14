@@ -5,6 +5,7 @@ import { spawn, execFileSync } from "node:child_process";
 let server;
 let base;
 let html;
+const pages = new Map();
 
 before(async () => {
   execFileSync(process.execPath, ["build.mjs"]);
@@ -27,6 +28,15 @@ before(async () => {
     });
   });
   html = await (await fetch(base)).text();
+  pages.set("/", html);
+  const story = await fetch(`${base}/saneducoin.html`);
+  assert.equal(
+    story.status,
+    200,
+    "The case study must be included in the production build",
+  );
+  assert.match(story.headers.get("content-type"), /text\/html/);
+  pages.set("/saneducoin.html", await story.text());
 });
 
 after(() => server?.kill());
@@ -35,19 +45,34 @@ test("serves a Portuguese portfolio with working internal destinations", async (
   const response = await fetch(base);
   assert.equal(response.status, 200);
   assert.match(response.headers.get("content-type"), /text\/html/);
-  assert.match(html, /<html lang="pt-BR">/);
-  assert.equal([...html.matchAll(/<h1\b/g)].length, 1);
-  const ids = new Set(
-    [...html.matchAll(/id="([^"]+)"/g)].map((match) => match[1]),
-  );
-  for (const match of html.matchAll(/href="#([^"]+)"/g)) {
-    assert.ok(ids.has(match[1]), `Missing section ${match[1]}`);
+  for (const [path, document] of pages) {
+    assert.match(document, /<html lang="pt-BR">/);
+    assert.equal([...document.matchAll(/<h1\b/g)].length, 1, path);
+    for (const match of document.matchAll(/href="((?:#|\.\/)[^"]+)"/g)) {
+      const target = new URL(match[1], base + path);
+      if (!target.hash) continue;
+      const targetPath =
+        target.pathname === "/index.html" ? "/" : target.pathname;
+      const targetDocument = pages.get(targetPath);
+      assert.ok(targetDocument, `Unknown destination page: ${targetPath}`);
+      const ids = new Set(
+        [...targetDocument.matchAll(/id="([^"]+)"/g)].map((id) => id[1]),
+      );
+      assert.ok(
+        ids.has(target.hash.slice(1)),
+        `Missing destination: ${match[1]} from ${path}`,
+      );
+    }
   }
 });
 
 test("all referenced local files exist and the CV is an actual PDF", async () => {
   const urls = new Set(
-    [...html.matchAll(/(?:src|href)="(\.\/[^"#]+)"/g)].map((match) => match[1]),
+    [...pages.values()].flatMap((document) =>
+      [...document.matchAll(/(?:src|href)="(\.\/[^"#]+)"/g)].map(
+        (match) => match[1],
+      ),
+    ),
   );
   for (const url of urls) {
     const response = await fetch(new URL(url, base));
@@ -75,7 +100,16 @@ test("manifest icons are available without external services", async () => {
     assert.equal(response.status, 200);
     assert.equal(response.headers.get("content-type"), "image/png");
   }
-  assert.doesNotMatch(html, /<script[^>]+src="https?:/);
+  for (const document of pages.values())
+    assert.doesNotMatch(document, /<script[^>]+src="https?:/);
+});
+
+test("case study is linked from the portfolio and returns to it", () => {
+  assert.match(html, /href="\.\/saneducoin\.html"/);
+  assert.match(
+    pages.get("/saneducoin.html"),
+    /href="\.\/index\.html#projetos"/,
+  );
 });
 
 test("server supports HEAD and rejects missing paths and writes", async () => {
