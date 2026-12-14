@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101720" />
+    <meta
+      name="description"
+      content="Como Bruno Sanches criou, no estágio de TI, uma automação em Python que transformou mais de 4.000 registros em etiquetas com código de barras em minutos."
+    />
+    <meta
+      property="og:title"
+      content="Gerador de etiquetas em PDF | Bruno Sanches"
+    />
+    <meta
+      property="og:description"
+      content="Minha primeira automação de uma tarefa real: da planilha do Excel ao PDF pronto para impressão, com Python, Pandas e ReportLab."
+    />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="pt_BR" />
+    <title>Gerador de etiquetas em PDF | Bruno Sanches</title>
+    <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./assets/icon-192.png" />
+    <link
+      rel="manifest"
+      href="./site.webmanifest"
+      crossorigin="use-credentials"
+    />
+    <link
+      rel="preload"
+      href="./assets/inter.ttf"
+      as="font"
+      type="font/ttf"
+      crossorigin
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./case-study.css" />
+    <link rel="stylesheet" href="./eleven-brain.css" />
+    <link rel="stylesheet" href="./project-cases.css" />
+  </head>
+  <body class="case-page engineering-page">
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <header class="case-header">
+      <a
+        class="monogram"
+        href="./index.html"
+        aria-label="Bruno Sanches, voltar ao portfólio"
+        >BS<span>.</span></a
+      >
+      <a class="case-back" href="./index.html#projetos"
+        ><span aria-hidden="true">←</span> Voltar ao portfólio</a
+      >
+    </header>
+    <main id="conteudo" class="case-main">
+      <section class="case-hero" aria-labelledby="case-title">
+        <p class="eyebrow">
+          BRUNO SANCHES / AUTOMAÇÃO DE UMA TAREFA REAL / 2026
+        </p>
+        <div class="case-hero-grid">
+          <div>
+            <h1 id="case-title">Gerador de etiquetas<span>.</span></h1>
+            <p class="case-subtitle">
+              Uma rotina manual.<br /><strong
+                >Mais de 4.000 etiquetas em minutos.</strong
+              >
+            </p>
+            <p class="case-lead">
+              Durante meu estágio em TI na Sekai, criei do zero uma automação em
+              Python que lê uma planilha e gera etiquetas padronizadas com
+              código de barras. Foi meu primeiro projeto de automação de uma
+              tarefa real: um problema do dia a dia transformado em uma entrega
+              concreta.
+            </p>
+            <div class="case-actions">
+              <a class="case-primary" href="#produto"
+                >Ver o resultado <span aria-hidden="true">↓</span></a
+              >
+              <a
+                href="https://github.com/brunsanches/pdf-barcode-generator"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Código e documentação <span aria-hidden="true">↗</span></a
+              >
+            </div>
+          </div>
+          <aside class="case-event" aria-label="Resultado da automação">
+            <p class="small-label">DA PLANILHA À IMPRESSÃO</p>
+            <p class="event-location label-result">
+              4.000+<span>etiquetas geradas em minutos</span>
+            </p>
+            <h2>Menos trabalho repetitivo.<br />Um padrão para cada item.</h2>
+            <dl class="event-details">
+              <div>
+                <dt>Entrada</dt>
+                <dd>Planilha Excel com itens e descrições</dd>
+              </div>
+              <div>
+                <dt>Saída</dt>
+                <dd>PDF · Code 128 · 100 × 40 mm</dd>
+              </div>
+            </dl>
+            <a href="#funcionamento"
+              >Entender o fluxo <span aria-hidden="true">↓</span></a
+            >
+          </aside>
+        </div>
+        <dl class="case-facts">
+          <div>
+            <dt>Contexto</dt>
+            <dd>Estágio de TI na Sekai</dd>
+          </div>
+          <div>
+            <dt>Minha atuação</dt>
+            <dd>Criação da automação em Python</dd>
+          </div>
+          <div>
+            <dt>Tecnologias</dt>
+            <dd>Pandas, ReportLab e Code 128</dd>
+          </div>
+          <div>
+            <dt>Entrega</dt>
+            <dd>Uma etiqueta por página, pronta para impressão</dd>
+          </div>
+        </dl>
+      </section>
+      <nav class="story-nav" aria-label="Conteúdo do estudo de caso">
+        <a href="#historia">A origem</a
+        ><a href="#funcionamento">Como funciona</a
+        ><a href="#produto">O resultado</a
+        ><a href="#aprendizados">Aprendizados</a><a href="#fontes">Fontes</a>
+      </nav>
+      <section
+        id="historia"
+        class="story-section"
+        aria-labelledby="history-title"
+      >
+        <div class="story-heading">
+          <p class="eyebrow">01 / A ORIGEM</p>
+          <h2 id="history-title">
+            O primeiro passo foi observar<br /><span
+              >o trabalho que se repetia.</span
+            >
+          </h2>
+        </div>
+        <div class="story-prose">
+          <p>
+            No estágio, a geração de etiquetas de estoque era uma tarefa manual.
+            Com uma base de mais de 4.000 registros, repetir a mesma montagem
+            item por item consumia tempo e tornava a padronização mais difícil.
+          </p>
+          <p>
+            Minha proposta foi aproveitar a informação que já existia na
+            planilha. Em vez de redigitar cada código e descrição, um programa
+            poderia ler a base, organizar o conteúdo e desenhar todas as
+            etiquetas no formato necessário.
+          </p>
+          <p>
+            Criei a solução do zero com Python, usando Pandas para ler o Excel e
+            ReportLab para gerar o PDF. O resultado relatado na documentação é a
+            transformação de mais de 4.000 registros em etiquetas em minutos,
+            substituindo esse processo manual.
+          </p>
+        </div>
+      </section>
+      <section
+        id="funcionamento"
+        class="story-section"
+        aria-labelledby="flow-title"
+      >
+        <div class="story-heading">
+          <p class="eyebrow">02 / A CONSTRUÇÃO</p>
+          <h2 id="flow-title">
+            Um fluxo simples.<br /><span>Cuidado com cada informação.</span>
+          </h2>
+        </div>
+        <ol class="flow-steps">
+          <li>
+            <span aria-hidden="true">01</span>
+            <h3>Ler a planilha</h3>
+            <p>
+              Os campos ITEM e DESCRICAO são lidos como texto. Assim, códigos
+              com zeros à esquerda não viram números incompletos.
+            </p>
+          </li>
+          <li>
+            <span aria-hidden="true">02</span>
+            <h3>Preparar os dados</h3>
+            <p>
+              Células vazias recebem texto vazio, evitando imprimir “NaN”. A
+              descrição é organizada em até duas linhas.
+            </p>
+          </li>
+          <li>
+            <span aria-hidden="true">03</span>
+            <h3>Escolher o lote</h3>
+            <p>
+              Pelo terminal, é possível gerar uma etiqueta a partir da linha
+              escolhida ou processar todos os itens da planilha.
+            </p>
+          </li>
+          <li>
+            <span aria-hidden="true">04</span>
+            <h3>Gerar o PDF</h3>
+            <p>
+              ReportLab desenha a descrição, o Code 128 e o código legível em
+              páginas de 100 × 40 mm, exibindo o progresso no terminal.
+            </p>
+          </li>
+        </ol>
+      </section>
+      <section
+        id="produto"
+        class="story-section"
+        aria-labelledby="product-title"
+      >
+        <div class="story-heading">
+          <p class="eyebrow">03 / O RESULTADO</p>
+          <h2 id="product-title">
+            Da informação na planilha<br /><span
+              >à etiqueta pronta para imprimir.</span
+            >
+          </h2>
+          <p>
+            Saída real do programa, gerada com dados fictícios para
+            demonstração.
+          </p>
+        </div>
+        <figure class="engineering-preview label-output">
+          <a
+            href="./assets/etiquetas.png"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Ampliar as etiquetas de exemplo em nova aba"
+            ><img
+              src="./assets/etiquetas.png"
+              alt="Duas etiquetas geradas pelo programa: uma com descrição longa e outra sem descrição, ambas com código de barras e código legível"
+              width="1000"
+              height="247"
+              loading="lazy"
+          /></a>
+          <figcaption>
+            Uma página por etiqueta. À esquerda, descrição dividida em duas
+            linhas; à direita, um item sem descrição. Clique para ampliar.
+          </figcaption>
+        </figure>
+        <div class="demo-link-panel">
+          <div>
+            <h3>Veja a execução do programa</h3>
+            <p>
+              A demonstração abre somente quando você escolher, sem animação
+              automática nesta página.
+            </p>
+          </div>
+          <a
+            class="inline-link"
+            href="./assets/etiquetas-demo.gif"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Abrir demonstração em GIF <span aria-hidden="true">↗</span></a
+          >
+        </div>
+        <div class="product-context">
+          <div>
+            <h3>Padronização que chega à impressão</h3>
+            <p>
+              O tamanho de cada página corresponde à etiqueta física. Descrição,
+              barras e código seguem o mesmo posicionamento em todo o lote.
+            </p>
+          </div>
+          <div>
+            <h3>Resultado com contexto</h3>
+            <p>
+              O volume de mais de 4.000 etiquetas vem do uso descrito no
+              projeto. A planilha pública de exemplo contém oito itens
+              fictícios, não os dados do estágio.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section
+        id="aprendizados"
+        class="story-section"
+        aria-labelledby="learning-title"
+      >
+        <div class="story-heading">
+          <p class="eyebrow">04 / O QUE FICOU</p>
+          <h2 id="learning-title">
+            Automatizar começa<br /><span>antes de escrever o código.</span>
+          </h2>
+        </div>
+        <div class="learning-grid">
+          <article>
+            <p class="small-label">ENTENDER A ROTINA</p>
+            <h3>Partir de uma necessidade real</h3>
+            <p>
+              A entrega precisava servir ao trabalho de estoque: ler o formato
+              já utilizado e produzir algo que pudesse ser impresso.
+            </p>
+          </article>
+          <article>
+            <p class="small-label">CUIDAR DOS DADOS</p>
+            <h3>Detalhes pequenos importam</h3>
+            <p>
+              Um zero à esquerda ou uma célula vazia pode mudar o resultado. A
+              leitura e o tratamento da base fazem parte da solução.
+            </p>
+          </article>
+          <article>
+            <p class="small-label">RECONHECER O ESCOPO</p>
+            <h3>Uma solução simples, com limites claros</h3>
+            <p>
+              A versão atual usa nomes fixos de arquivos e limita a descrição a
+              68 caracteres. Quebra por palavra e várias etiquetas em A4 estão
+              entre as evoluções previstas.
+            </p>
+          </article>
+        </div>
+      </section>
+      <section
+        id="fontes"
+        class="story-section"
+        aria-labelledby="sources-title"
+      >
+        <div class="story-heading">
+          <p class="eyebrow">05 / EVIDÊNCIAS</p>
+          <h2 id="sources-title">
+            O programa, a demonstração<br /><span
+              >e os detalhes da construção.</span
+            >
+          </h2>
+        </div>
+        <a
+          class="press-card"
+          href="https://github.com/brunsanches/pdf-barcode-generator"
+          target="_blank"
+          rel="noopener noreferrer"
+          ><div class="press-meta"><span>REPOSITÓRIO DO PROJETO</span></div>
+          <h3>PDF Barcode Generator</h3>
+          <p>
+            Contexto, resultado, recursos, planilha de exemplo e instruções de
+            execução.
+          </p>
+          <span class="press-read"
+            >Ver documentação <span aria-hidden="true">↗</span></span
+          ></a
+        >
+        <a
+          class="press-card"
+          href="https://github.com/brunsanches/pdf-barcode-generator/blob/main/script.py"
+          target="_blank"
+          rel="noopener noreferrer"
+          ><div class="press-meta"><span>IMPLEMENTAÇÃO</span></div>
+          <h3>Da leitura do Excel à geração do PDF</h3>
+          <p>
+            O código que trata os dados, gera o Code 128 e monta cada etiqueta.
+          </p>
+          <span class="press-read"
+            >Ler o código <span aria-hidden="true">↗</span></span
+          ></a
+        >
+      </section>
+      <section class="case-contact" aria-labelledby="case-contact-title">
+        <p class="eyebrow">PYTHON + DADOS + INICIATIVA</p>
+        <h2 id="case-contact-title">
+          Um problema observado.<br /><span>Uma solução entregue.</span>
+        </h2>
+        <p>
+          Quer conversar sobre o projeto ou sobre uma oportunidade em Dados, BI
+          ou Analytics?
+        </p>
+        <div class="case-actions">
+          <a
+            class="case-primary"
+            href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=brunosanches0816%40gmail.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Enviar pelo Gmail <span aria-hidden="true">↗</span></a
+          ><a href="mailto:brunosanches0816@gmail.com"
+            >Outro app de e-mail <span aria-hidden="true">↗</span></a
+          ><a href="./index.html#experiencia"
+            >Minha experiência <span aria-hidden="true">→</span></a
+          >
+        </div>
+      </section>
+    </main>
+    <footer class="case-footer">
+      <span>© 2026 Bruno Sanches</span
+      ><a href="./index.html#projetos"
+        >Voltar aos projetos <span aria-hidden="true">↗</span></a
+      >
+    </footer>
+  </body>
+</html>

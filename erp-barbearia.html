@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101720" />
+    <meta
+      name="description"
+      content="ERP Barbearia Estúdio XXI: projeto acadêmico em grupo na UNICID, com modelagem SQL Server, 32 tabelas e um front-end em HTML e CSS. Conheça a participação de Bruno Sanches."
+    />
+    <meta
+      property="og:title"
+      content="ERP Barbearia · Estúdio XXI | Bruno Sanches"
+    />
+    <meta
+      property="og:description"
+      content="Do negócio ao modelo de dados: 32 tabelas, 52 chaves estrangeiras e 10 páginas web em um projeto acadêmico em equipe."
+    />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="pt_BR" />
+    <title>ERP Barbearia · Estúdio XXI | Bruno Sanches</title>
+    <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./assets/icon-192.png" />
+    <link
+      rel="manifest"
+      href="./site.webmanifest"
+      crossorigin="use-credentials"
+    />
+    <link
+      rel="preload"
+      href="./assets/inter.ttf"
+      as="font"
+      type="font/ttf"
+      crossorigin
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./case-study.css" />
+    <link rel="stylesheet" href="./eleven-brain.css" />
+    <link rel="stylesheet" href="./project-cases.css" />
+  </head>
+  <body class="case-page engineering-page">
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <header class="case-header">
+      <a
+        class="monogram"
+        href="./index.html"
+        aria-label="Bruno Sanches, voltar ao portfólio"
+        >BS<span>.</span></a
+      >
+      <a class="case-back" href="./index.html#projetos"
+        ><span aria-hidden="true">←</span> Voltar ao portfólio</a
+      >
+    </header>
+    <main id="conteudo" class="case-main">
+      <section class="case-hero" aria-labelledby="case-title">
+        <p class="eyebrow">
+          BRUNO SANCHES / UNICID / PROJETO ACADÊMICO EM GRUPO
+        </p>
+        <div class="case-hero-grid">
+          <div>
+            <h1 id="case-title">Estúdio XXI<span>.</span></h1>
+            <p class="case-subtitle">
+              Um negócio fictício.<br /><strong
+                >Um exercício completo de modelagem.</strong
+              >
+            </p>
+            <p class="case-lead">
+              Na graduação em Engenharia de Software, participei de um trabalho
+              em grupo que estudou o mesmo negócio por duas perspectivas: o
+              banco de dados de uma rede de barbearias e o site do Studio XXI.
+              Na frente de desenvolvimento web, atuei como líder do grupo e fui
+              responsável pelo diário de bordo.
+            </p>
+            <div class="case-actions">
+              <a class="case-primary" href="#modelo"
+                >Explorar o projeto <span aria-hidden="true">↓</span></a
+              ><a
+                href="https://github.com/brunsanches/erp-barbearia-barberstudioXXI"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Código e documentação <span aria-hidden="true">↗</span></a
+              >
+            </div>
+          </div>
+          <aside class="case-event" aria-label="Estrutura do projeto acadêmico">
+            <p class="small-label">ERP BARBEARIA / SQL SERVER</p>
+            <p class="event-location">
+              32<span>tabelas no modelo relacional</span>
+            </p>
+            <h2>Do agendamento ao financeiro, relações que fazem sentido.</h2>
+            <dl class="event-details">
+              <div>
+                <dt>Integridade dos dados</dt>
+                <dd>52 chaves estrangeiras</dd>
+              </div>
+              <div>
+                <dt>Front-end</dt>
+                <dd>10 páginas em HTML e CSS</dd>
+              </div>
+            </dl>
+            <a href="#contribuicao"
+              >Conhecer minha participação <span aria-hidden="true">↓</span></a
+            >
+          </aside>
+        </div>
+        <dl class="case-facts">
+          <div>
+            <dt>Contexto</dt>
+            <dd>Engenharia de Software · UNICID</dd>
+          </div>
+          <div>
+            <dt>Construção</dt>
+            <dd>Projeto acadêmico em equipe</dd>
+          </div>
+          <div>
+            <dt>Dados</dt>
+            <dd>SQL Server e T-SQL</dd>
+          </div>
+          <div>
+            <dt>Interface</dt>
+            <dd>HTML5 e CSS, sem conexão com o banco</dd>
+          </div>
+        </dl>
+      </section>
+      <nav class="story-nav" aria-label="Conteúdo do estudo de caso">
+        <a href="#historia">O desafio</a><a href="#modelo">O banco de dados</a
+        ><a href="#produto">As telas</a
+        ><a href="#contribuicao">Minha participação</a
+        ><a href="#fontes">Fontes</a>
+      </nav>
+      <section
+        id="historia"
+        class="story-section"
+        aria-labelledby="history-title"
+      >
+        <div class="story-heading">
+          <p class="eyebrow">01 / O DESAFIO</p>
+          <h2 id="history-title">
+            Antes de desenhar uma tela,<br /><span
+              >entender como o negócio funciona.</span
+            >
+          </h2>
+        </div>
+        <div class="story-prose">
+          <p>
+            Uma barbearia parece simples quando vista só pelo agendamento. Mas
+            cada atendimento envolve um cliente, um profissional, serviços,
+            preços, descontos e um recebimento. A operação também compra
+            produtos, movimenta estoque e precisa preservar o histórico
+            financeiro.
+          </p>
+          <p>
+            O trabalho da UNICID trouxe esse cenário para duas disciplinas:
+            Modelagem de Dados e Desenvolvimento Front-End para Web. O grupo
+            estruturou as relações do negócio em SQL Server e criou um site para
+            apresentar o estúdio e simular o caminho do cliente até o
+            agendamento.
+          </p>
+          <p>
+            <strong
+              >São duas frentes do mesmo projeto, não um ERP integrado em
+              produção.</strong
+            >
+            O site não se conecta ao banco nem grava informações. A rede, os
+            contatos, os preços e os dados usados no trabalho são fictícios.
+          </p>
+        </div>
+      </section>
+      <section id="modelo" class="story-section" aria-labelledby="model-title">
+        <div class="story-heading">
+          <p class="eyebrow">02 / MODELAGEM DE DADOS</p>
+          <h2 id="model-title">
+            Não são tabelas isoladas.<br /><span
+              >É uma operação com relações.</span
+            >
+          </h2>
+          <p>
+            O modelo organiza 32 tabelas em oito lotes de criação, respeitando
+            as dependências entre elas.
+          </p>
+        </div>
+        <ol class="flow-steps">
+          <li>
+            <span aria-hidden="true">01</span>
+            <h3>Pessoas e serviços</h3>
+            <p>
+              Unidades, clientes, funcionários, alocações e serviços com preços
+              e duração por barbearia.
+            </p>
+          </li>
+          <li>
+            <span aria-hidden="true">02</span>
+            <h3>Agenda e atendimento</h3>
+            <p>
+              Agendamentos com vários serviços, combos, histórico de preços,
+              conclusão e benefícios de fidelidade.
+            </p>
+          </li>
+          <li>
+            <span aria-hidden="true">03</span>
+            <h3>Compras e estoque</h3>
+            <p>
+              Fornecedores, compras, vendas e movimentações de produtos
+              relacionadas à operação.
+            </p>
+          </li>
+          <li>
+            <span aria-hidden="true">04</span>
+            <h3>Financeiro</h3>
+            <p>
+              Contas a pagar e receber, pagamentos, recebimentos, devoluções e
+              créditos de clientes.
+            </p>
+          </li>
+        </ol>
+        <div class="learning-grid">
+          <article>
+            <p class="small-label">UMA ORIGEM POR RECEITA</p>
+            <h3>Evitar registros ambíguos</h3>
+            <p>
+              Uma conta a receber deve vir de um atendimento ou de uma venda. A
+              restrição de origem exclusiva impede os dois vínculos ao mesmo
+              tempo — ou nenhum.
+            </p>
+          </article>
+          <article>
+            <p class="small-label">HISTÓRICO DO NEGÓCIO</p>
+            <h3>Preservar o que aconteceu</h3>
+            <p>
+              O modelo mantém preços praticados nos itens de agendamento e evita
+              exclusões em cascata que apagariam o histórico operacional e
+              financeiro.
+            </p>
+          </article>
+          <article>
+            <p class="small-label">REGRAS EXPLÍCITAS</p>
+            <h3>Coerência antes da consulta</h3>
+            <p>
+              Chaves estrangeiras, restrições de domínio e índices únicos ajudam
+              a controlar vínculos, valores e duplicidades.
+            </p>
+          </article>
+        </div>
+        <p class="section-source">
+          O repositório inclui
+          <a
+            href="https://github.com/brunsanches/erp-barbearia-barberstudioXXI/blob/main/database/DB_estudioXXI.sql"
+            target="_blank"
+            rel="noopener noreferrer"
+            >o script de criação</a
+          >, consultas de exemplo, validação estrutural e
+          <a
+            href="https://github.com/brunsanches/erp-barbearia-barberstudioXXI/blob/main/docs/modelo_er.md"
+            target="_blank"
+            rel="noopener noreferrer"
+            >diagramas de relacionamento por módulo</a
+          >.
+        </p>
+      </section>
+      <section
+        id="produto"
+        class="story-section"
+        aria-labelledby="product-title"
+      >
+        <div class="story-heading">
+          <p class="eyebrow">03 / A EXPERIÊNCIA WEB</p>
+          <h2 id="product-title">
+            As regras do negócio<br /><span>também aparecem na interface.</span>
+          </h2>
+          <p>
+            Capturas do front-end acadêmico do grupo, com informações fictícias.
+            Clique nas imagens para ampliar.
+          </p>
+        </div>
+        <figure class="engineering-preview engineering-cover">
+          <a
+            href="./assets/barberstudio-home.webp"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Ampliar a página inicial do Studio XXI em nova aba"
+            ><img
+              src="./assets/barberstudio-home.webp"
+              alt="Página inicial do Studio XXI com apresentação da barbearia, serviços e combo cabelo e barba"
+              width="1265"
+              height="1416"
+              loading="lazy"
+          /></a>
+          <figcaption>
+            A página inicial apresenta o estúdio, os serviços e o caminho para o
+            agendamento. O rodapé identifica o caráter acadêmico do site.
+          </figcaption>
+        </figure>
+        <div class="screen-gallery landscape-gallery engineering-gallery">
+          <figure>
+            <a
+              href="./assets/barberstudio-servicos.webp"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Ampliar a tela de serviços em nova aba"
+              ><img
+                src="./assets/barberstudio-servicos.webp"
+                alt="Tela de serviços do Studio XXI com preços fictícios e combo cabelo e barba"
+                width="1265"
+                height="1516"
+                loading="lazy"
+            /></a>
+            <figcaption>
+              <span>CATÁLOGO E PREÇOS</span>
+              <h3>Combo com regra de desconto</h3>
+              <p>
+                O combo de cabelo e barba apresenta o desconto de 15% previsto
+                no contexto do projeto.
+              </p>
+            </figcaption>
+          </figure>
+          <figure>
+            <a
+              href="./assets/barberstudio-agendamentos.webp"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Ampliar a tela de agendamento em nova aba"
+              ><img
+                src="./assets/barberstudio-agendamentos.webp"
+                alt="Formulário acadêmico de agendamento com escolha de serviços, data e horário"
+                width="1265"
+                height="1561"
+                loading="lazy"
+            /></a>
+            <figcaption>
+              <span>AGENDAMENTO</span>
+              <h3>Mais de um serviço por horário</h3>
+              <p>
+                A seleção por checkbox representa a possibilidade de incluir
+                vários serviços em um mesmo agendamento.
+              </p>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="product-context">
+          <div>
+            <h3>O que o front-end demonstra</h3>
+            <p>
+              Dez páginas navegáveis em HTML5 e CSS, formulários com validação
+              nativa do navegador e regras de negócio representadas visualmente.
+            </p>
+          </div>
+          <div>
+            <h3>Onde termina a demonstração</h3>
+            <p>
+              Não há JavaScript, servidor, autenticação real ou persistência.
+              Login e agendamento são partes de uma interface acadêmica, não
+              serviços disponíveis para clientes.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section
+        id="contribuicao"
+        class="story-section"
+        aria-labelledby="contribution-title"
+      >
+        <div class="story-heading">
+          <p class="eyebrow">04 / MINHA PARTICIPAÇÃO</p>
+          <h2 id="contribution-title">
+            Construir em grupo também é<br /><span
+              >organizar, registrar e acompanhar.</span
+            >
+          </h2>
+        </div>
+        <div class="story-prose">
+          <p>
+            Na frente de Desenvolvimento Front-End para Web,
+            <strong
+              >atuei como líder do grupo e fui responsável pela elaboração do
+              diário de bordo</strong
+            >. Essa divisão de responsabilidades está registrada no README do
+            site, junto às contribuições dos demais integrantes.
+          </p>
+          <p>
+            O código e as regras de negócio são uma construção coletiva. O
+            projeto me colocou em contato com uma visão mais ampla de software:
+            entender o negócio, relacionar informações, documentar decisões e
+            trabalhar com outras pessoas para chegar à entrega.
+          </p>
+        </div>
+        <div class="learning-grid">
+          <article>
+            <p class="small-label">VISÃO DE DADOS</p>
+            <h3>Relacionar antes de consultar</h3>
+            <p>
+              Um indicador confiável depende de um modelo que preserve o
+              significado dos dados e a ligação entre os eventos do negócio.
+            </p>
+          </article>
+          <article>
+            <p class="small-label">VISÃO DE PRODUTO</p>
+            <h3>Traduzir regras em experiência</h3>
+            <p>
+              Escolher vários serviços ou entender um combo com desconto são
+              formas de tornar uma regra compreensível para quem usa a
+              interface.
+            </p>
+          </article>
+          <article>
+            <p class="small-label">TRABALHO EM EQUIPE</p>
+            <h3>Dar contexto à construção</h3>
+            <p>
+              A liderança e o diário de bordo registram a participação no
+              processo, sem transformar uma entrega de grupo em uma autoria
+              individual.
+            </p>
+          </article>
+        </div>
+      </section>
+      <section
+        id="fontes"
+        class="story-section"
+        aria-labelledby="sources-title"
+      >
+        <div class="story-heading">
+          <p class="eyebrow">05 / EVIDÊNCIAS</p>
+          <h2 id="sources-title">
+            Código, modelo e participação<br /><span
+              >com fontes para conferir.</span
+            >
+          </h2>
+        </div>
+        <a
+          class="press-card"
+          href="https://github.com/brunsanches/erp-barbearia-barberstudioXXI"
+          target="_blank"
+          rel="noopener noreferrer"
+          ><div class="press-meta"><span>REPOSITÓRIO DO PROJETO</span></div>
+          <h3>ERP Barbearia · Estúdio XXI</h3>
+          <p>
+            Estrutura SQL, dados de teste, regras de integridade e o front-end
+            acadêmico.
+          </p>
+          <span class="press-read"
+            >Explorar o repositório <span aria-hidden="true">↗</span></span
+          ></a
+        >
+        <a
+          class="press-card"
+          href="https://github.com/brunsanches/erp-barbearia-barberstudioXXI/blob/main/site/README.md"
+          target="_blank"
+          rel="noopener noreferrer"
+          ><div class="press-meta"><span>DOCUMENTAÇÃO DO GRUPO</span></div>
+          <h3>Escopo do site e divisão de tarefas</h3>
+          <p>
+            Registra a liderança de Bruno, o diário de bordo, os demais
+            integrantes e o repositório original do grupo.
+          </p>
+          <span class="press-read"
+            >Conferir a participação <span aria-hidden="true">↗</span></span
+          ></a
+        >
+        <a
+          class="press-card"
+          href="https://github.com/brunsanches/erp-barbearia-barberstudioXXI/blob/main/docs/modelo_er.md"
+          target="_blank"
+          rel="noopener noreferrer"
+          ><div class="press-meta"><span>ARQUITETURA DOS DADOS</span></div>
+          <h3>Diagramas de relacionamento por módulo</h3>
+          <p>
+            Uma leitura visual das tabelas e das 52 chaves estrangeiras que
+            conectam os módulos.
+          </p>
+          <span class="press-read"
+            >Ver o modelo <span aria-hidden="true">↗</span></span
+          ></a
+        >
+      </section>
+      <section class="case-contact" aria-labelledby="case-contact-title">
+        <p class="eyebrow">SQL + NEGÓCIO + TRABALHO EM EQUIPE</p>
+        <h2 id="case-contact-title">
+          Entender o todo.<br /><span>Contribuir em cada entrega.</span>
+        </h2>
+        <p>
+          Quer conversar sobre o projeto ou sobre uma oportunidade em Dados, BI
+          ou Analytics?
+        </p>
+        <div class="case-actions">
+          <a
+            class="case-primary"
+            href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=brunosanches0816%40gmail.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Enviar pelo Gmail <span aria-hidden="true">↗</span></a
+          ><a href="mailto:brunosanches0816@gmail.com"
+            >Outro app de e-mail <span aria-hidden="true">↗</span></a
+          ><a href="./index.html#experiencia"
+            >Minha experiência <span aria-hidden="true">→</span></a
+          >
+        </div>
+      </section>
+    </main>
+    <footer class="case-footer">
+      <span>© 2026 Bruno Sanches</span
+      ><a href="./index.html#projetos"
+        >Voltar aos projetos <span aria-hidden="true">↗</span></a
+      >
+    </footer>
+  </body>
+</html>
