@@ -116,6 +116,47 @@ test("case studies are linked from the portfolio and return to it", () => {
   }
 });
 
+test("v2 preserves the original pages and resolves links under /portfolio/", async () => {
+  const mount = "/portfolio";
+  const urls = new Set();
+  for (const [path, original] of pages) {
+    const v2Path = `/v2${path}`;
+    const response = await fetch(base + v2Path);
+    assert.equal(response.status, 200, v2Path);
+    assert.match(response.headers.get("content-type"), /text\/html/);
+    const document = await response.text();
+    assert.match(document, /<link rel="stylesheet" href="\.\/motion\.css" \/>/);
+    assert.match(document, /<script src="\.\/motion\.js" defer><\/script>/);
+    assert.equal(
+      document
+        .replace(/^    .*="\.\/motion\.(?:css|js)".*\n/gm, "")
+        .replace(/\b(href|src)="\.\.\//g, '$1="./'),
+      original,
+      v2Path,
+    );
+    for (const [, href] of document.matchAll(
+      /(?:href|src)="((?:#|\.\.?\/)[^"]+)"/g,
+    )) {
+      const target = new URL(href, base + mount + v2Path);
+      assert.ok(target.pathname.startsWith(`${mount}/`), href);
+      if (target.pathname.endsWith(".html")) {
+        assert.ok(target.pathname.startsWith(`${mount}/v2/`), href);
+      }
+      urls.add(target.href.slice((base + mount).length));
+    }
+  }
+  for (const url of urls) {
+    const response = await fetch(base + url);
+    assert.equal(response.status, 200, url);
+    const fragment = new URL(base + url).hash.slice(1);
+    if (fragment) {
+      const document = await response.text();
+      const ids = [...document.matchAll(/id="([^"]+)"/g)].map((match) => match[1]);
+      assert.ok(ids.includes(fragment), url);
+    }
+  }
+});
+
 test("company names link to their official sites in new tabs", () => {
   const destinations = new Map([
     ["V.tal", "https://vtal.com/"],

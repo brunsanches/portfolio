@@ -1,0 +1,73 @@
+@media screen {
+  .reading-progress {
+    position: fixed;
+    z-index: 10;
+    inset: 0 0 auto;
+    height: 2px;
+    background: var(--accent);
+    pointer-events: none;
+    transform: scaleX(var(--reading-progress, 0));
+    transform-origin: left;
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .identity > *,
+  .case-hero > * {
+    animation: arrive 520ms ease-out both;
+  }
+
+  :is(.identity, .case-hero) > :nth-child(2) {
+    animation-delay: 65ms;
+  }
+
+  :is(.identity, .case-hero) > :nth-child(n + 3) {
+    animation-delay: 130ms;
+  }
+
+  .motion-arrived:not(:focus-within) {
+    animation: arrive 460ms ease-out;
+  }
+
+  .project-preview > :is(img, .app-screens) {
+    transition: scale 360ms ease-out;
+  }
+
+  .project-preview:is(:focus-visible, .is-tracking) > :is(img, .app-screens) {
+    scale: 1.035;
+  }
+
+  .project-preview::after {
+    position: absolute;
+    inset: 0;
+    content: "";
+    opacity: 0;
+    background: radial-gradient(
+      circle at var(--preview-x, 50%) var(--preview-y, 50%),
+      color-mix(in srgb, var(--accent) 19%, transparent),
+      transparent 55%
+    );
+    pointer-events: none;
+    transition: opacity 240ms ease-out;
+  }
+
+  .project-preview.is-tracking::after {
+    opacity: 1;
+  }
+
+  .project-card details[open] .project-details,
+  #main-nav.is-open {
+    animation: arrive 260ms ease-out;
+  }
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0.68;
+    translate: 0 10px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}

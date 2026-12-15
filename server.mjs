@@ -36,7 +36,7 @@ http
       );
       const file = resolve(
         root,
-        `.${pathname === "/" ? "/index.html" : pathname}`,
+        `.${pathname.endsWith("/") ? `${pathname}index.html` : pathname}`,
       );
       if (!file.startsWith(root + sep)) {
         response.writeHead(403).end("Forbidden");
