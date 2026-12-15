@@ -116,21 +116,21 @@ test("case studies are linked from the portfolio and return to it", () => {
   }
 });
 
-test("v2 preserves the original pages and resolves links under /portfolio/", async () => {
+test("the portfolio and its v2 mirror share motion assets under /portfolio/", async () => {
   const mount = "/portfolio";
   const urls = new Set();
   for (const [path, original] of pages) {
+    assert.match(original, /<link rel="stylesheet" href="\.\/motion\.css" \/>/);
+    assert.match(original, /<script src="\.\/motion\.js" defer><\/script>/);
     const v2Path = `/v2${path}`;
     const response = await fetch(base + v2Path);
     assert.equal(response.status, 200, v2Path);
     assert.match(response.headers.get("content-type"), /text\/html/);
     const document = await response.text();
-    assert.match(document, /<link rel="stylesheet" href="\.\/motion\.css" \/>/);
-    assert.match(document, /<script src="\.\/motion\.js" defer><\/script>/);
+    assert.match(document, /<link rel="stylesheet" href="\.\.\/motion\.css" \/>/);
+    assert.match(document, /<script src="\.\.\/motion\.js" defer><\/script>/);
     assert.equal(
-      document
-        .replace(/^    .*="\.\/motion\.(?:css|js)".*\n/gm, "")
-        .replace(/\b(href|src)="\.\.\//g, '$1="./'),
+      document.replace(/\b(href|src)="\.\.\//g, '$1="./'),
       original,
       v2Path,
     );
