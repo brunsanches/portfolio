@@ -128,6 +128,19 @@ test("GoatCounter is loaded once on all pages and their v2 mirrors", async () =>
   }
 });
 
+test("the server allows only the required GoatCounter origins in its CSP", async () => {
+  const response = await fetch(base);
+  const directives = response.headers.get("content-security-policy").split("; ");
+  assert.deepEqual(
+    directives.filter((directive) => /^(script|img|connect)-src /.test(directive)),
+    [
+      "script-src 'self' https://gc.zgo.at",
+      "img-src 'self' https://brunoportfolio.goatcounter.com",
+      "connect-src 'self' https://brunoportfolio.goatcounter.com",
+    ],
+  );
+});
+
 test("the portfolio and its v2 mirror share motion assets under /portfolio/", async () => {
   const mount = "/portfolio";
   const urls = new Set();
