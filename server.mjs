@@ -24,7 +24,7 @@ http
     response.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
     response.setHeader(
       "Content-Security-Policy",
-      "default-src 'self'; style-src 'self'; script-src 'self'; font-src 'self'; img-src 'self'; object-src 'none'; base-uri 'self'",
+      "default-src 'self'; style-src 'self'; script-src 'self' https://gc.zgo.at; font-src 'self'; img-src 'self' https://brunoportfolio.goatcounter.com; connect-src 'self' https://brunoportfolio.goatcounter.com; object-src 'none'; base-uri 'self'",
     );
     if (!["GET", "HEAD"].includes(request.method)) {
       response.writeHead(405, { Allow: "GET, HEAD" }).end("Method not allowed");
