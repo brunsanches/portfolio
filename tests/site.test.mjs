@@ -116,6 +116,18 @@ test("case studies are linked from the portfolio and return to it", () => {
   }
 });
 
+test("GoatCounter is loaded once on all pages and their v2 mirrors", async () => {
+  const snippet =
+    '<script data-goatcounter="https://brunoportfolio.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>';
+  for (const [path, original] of pages) {
+    assert.equal(original.split(snippet).length - 1, 1, path);
+    const v2Path = `/v2${path}`;
+    const response = await fetch(base + v2Path);
+    assert.equal(response.status, 200, v2Path);
+    assert.equal((await response.text()).split(snippet).length - 1, 1, v2Path);
+  }
+});
+
 test("the portfolio and its v2 mirror share motion assets under /portfolio/", async () => {
   const mount = "/portfolio";
   const urls = new Set();
