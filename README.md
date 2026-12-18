@@ -53,7 +53,7 @@ Os dois currículos preservam o conteúdo, os links existentes e o layout das ve
 ## Fontes do Saneducoin
 
 - [Saltos de destaque de setembro de 2026 — Na Prática, 1/12/2026](https://napratica.org.br/noticias/estes-sao-os-melhores-saltos-do-carreira-de-excelencia-de-setembro-de-2026): menciona Bruno e o Saneducoin, a origem aos 16 anos, o MVP no Lovable, custo zero, feedbacks e os três projetos reconhecidos.
-- [Cobertura do curso — Na Prática, 21/9/2026](https://napratica.org.br/noticias/carreira-de-excelencia-reune-mais-de-960-alunos-em-20-cidades-de-todas-as-regioes-do-brasil): traz o depoimento de Bruno e registra mais de 960 participantes em 20 cidades. Não é uma segunda matéria sobre o Saneducoin.
+- [Cobertura do curso — Na Prática, 21/9/2026](https://napratica.org.br/noticias/carreira-de-excelencia-reune-mais-de-960-alunos-em-20-cidades-de-todas-as-regioes-do-brasil): traz o depoimento de Bruno. A edição reuniu mais de 950 alunos em 20 cidades. Não é uma segunda matéria sobre o Saneducoin.
 - [Repost do Na Prática no LinkedIn](https://www.linkedin.com/posts/napraticaorg_activity-7531787822052225024-MJbu): repercussão do relato de Bruno, apresentada separadamente das reportagens.
 
 O Top 3 se refere aos Saltos (projetos) de destaque, não a uma classificação geral dos alunos. Os números de participantes e cidades se referem à edição do programa, não à adoção do aplicativo. As quatro capturas vêm do MVP atual no repositório público do Saneducoin; recursos demonstrativos são identificados no texto.
