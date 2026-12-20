@@ -545,7 +545,8 @@
           </div>
           <p class="section-description">
             Fluxos construídos para eliminar trabalho manual repetitivo,
-            padronizar entregas e integrar e-mail, planilhas, documentos e IA.
+            padronizar entregas e integrar e-mail, documentos, planilhas e bases
+            de dados.
           </p>
           <article class="project-card">
             <div class="project-preview automation-video-preview">
@@ -716,35 +717,36 @@
             <div class="project-preview automation-flow-preview">
               <div class="label-preview-head">
                 <span class="project-kind"
-                  >AUTOMAÇÃO COM IA · ARQUITETURA GENÉRICA</span
+                  >AUTOMAÇÃO RPA · ARQUITETURA GENÉRICA</span
                 ><span class="label-process"
-                  >E-mail <span aria-hidden="true">→</span> IA
-                  <span aria-hidden="true">→</span> Planilha</span
+                  >E-mail <span aria-hidden="true">→</span> Pontuação
+                  <span aria-hidden="true">→</span> Extração
+                  <span aria-hidden="true">→</span> Destino</span
                 >
               </div>
               <ol
                 class="flow-diagram"
-                aria-label="Etapas do fluxo genérico de classificação de PDFs com IA"
+                aria-label="Etapas do fluxo genérico de classificação de boletos em PDF"
               >
                 <li class="flow-step">
                   <span class="flow-step-index" aria-hidden="true">01</span>
                   <strong>E-mail</strong>
-                  <span>Monitora anexos em PDF</span>
+                  <span>Filtra anexos .pdf para pastas</span>
                 </li>
                 <li class="flow-step">
                   <span class="flow-step-index" aria-hidden="true">02</span>
-                  <strong>Classificação</strong>
-                  <span>Identifica o tipo de documento</span>
+                  <strong>Pontuação</strong>
+                  <span>Lê texto, soma pontos (&gt;5) e código de barras</span>
                 </li>
                 <li class="flow-step">
                   <span class="flow-step-index" aria-hidden="true">03</span>
                   <strong>Extração</strong>
-                  <span>Lê campos-chave e datas</span>
+                  <span>Captura despesa, datas, pagamento e link</span>
                 </li>
                 <li class="flow-step">
                   <span class="flow-step-index" aria-hidden="true">04</span>
-                  <strong>Controle</strong>
-                  <span>Registra na planilha de prazos</span>
+                  <strong>3 Destinos</strong>
+                  <span>Processados, a revisar ou não é boleto</span>
                 </li>
               </ol>
               <span class="preview-footnote"
@@ -754,40 +756,69 @@
             </div>
             <div class="project-body">
               <div class="project-title-row">
-                <h3>Classificação de PDFs com IA e controle de prazos</h3>
-                <span class="project-year">2026 · POWER AUTOMATE + IA</span>
+                <h3>Classificação de boletos em PDF por regras e pontuação</h3>
+                <span class="project-year">2026 · POWER AUTOMATE DESKTOP</span>
               </div>
               <p>
-                Fluxo descrito de forma genérica: monitora e-mails com
-                documentos em PDF, classifica cada arquivo por categoria com IA
-                e extrai as informações essenciais para alimentar uma planilha
-                de controle de prazos.
+                Estimativa ilustrativa: uma rotina manual de até 30 minutos por
+                dia triando boletos em PDF representa 2h30 por semana, cerca de
+                11 horas por mês e perto de 110 horas por ano. Este fluxo RPA
+                monitora e-mails com anexos .pdf, classifica boletos no Power
+                Automate Desktop por pontuação e código de barras, extrai os
+                campos-chave em média em 10 segundos e roteia cada arquivo
+                conforme a validação.
               </p>
               <p class="project-outcome">
-                <span aria-hidden="true">↗</span> Reduz triagem manual de
-                documentos e padroniza o acompanhamento de prazos em uma única
-                base estruturada.
+                <span aria-hidden="true">↗</span> Custo zero ao dispensar IA com
+                regras determinísticas: ~10 segundos por boleto frente a uma
+                estimativa ilustrativa de até 30 min/dia (cerca de 110
+                horas/ano) no processo manual.
               </p>
               <ul
                 class="tech-tags"
-                aria-label="Tecnologias da automação de classificação de PDFs com IA"
+                aria-label="Tecnologias da automação de classificação de boletos em PDF"
               >
                 <li>Power Automate</li>
-                <li>AI Builder</li>
-                <li>Excel</li>
-                <li>IA aplicada</li>
+                <li>Power Automate Desktop</li>
+                <li>RPA</li>
+                <li>Regras e Pontuação</li>
               </ul>
               <details>
                 <summary>
                   Arquitetura e escopo público <span aria-hidden="true">+</span>
                 </summary>
                 <div class="project-details">
-                  <h4>Como funciona</h4>
+                  <h4>Triagem e pontuação do PDF</h4>
                   <p>
-                    Ao receber um e-mail com PDF, o fluxo aciona um modelo de IA
-                    para identificar a categoria do documento e extrair campos
-                    estruturados, gravando automaticamente uma nova linha na
-                    planilha de controle.
+                    O fluxo monitora a caixa de entrada, filtra e-mails com
+                    anexos .pdf e direciona os arquivos para pastas
+                    selecionadas. No Power Automate Desktop, todo o texto do PDF
+                    vai para uma variável e recebe pontos por palavras-chave
+                    (como &ldquo;boleto&rdquo; +3, &ldquo;vencimento&rdquo; +2 e
+                    &ldquo;beneficiário&rdquo; +2). Com pontuação acima de 5 e
+                    presença de código de barras, o arquivo segue para
+                    &ldquo;Boletos a analisar&rdquo;.
+                  </p>
+                  <h4>Extração e três destinos</h4>
+                  <p>
+                    Nos boletos identificados, a automação extrai tipo de
+                    despesa, data de emissão, data de vencimento, código de
+                    pagamento e link do PDF para o armazenamento (banco de
+                    dados, Excel, SharePoint ou outro). Ao final, cada arquivo
+                    vai para um de três destinos: Boletos processados, Boletos a
+                    revisar (quando algum campo obrigatório não é preenchido) ou
+                    Não é boleto.
+                  </p>
+                  <h4>Por que sem IA e impacto estimado</h4>
+                  <p>
+                    A princípio o fluxo usaria um modelo de IA, mas a
+                    classificação por regras de pontuação e código de barras
+                    resolveu o problema sem esse recurso — zerando custos. Em
+                    uma estimativa ilustrativa, uma rotina manual de até 30
+                    minutos por dia soma 2h30 por semana, cerca de 11 horas por
+                    mês e perto de 110 horas por ano; com a automação, extrair
+                    as informações do boleto e alimentar o Excel leva em média
+                    10 segundos.
                   </p>
                   <h4>Escopo público</h4>
                   <p>

@@ -127,8 +127,10 @@ test("automations section lists all three cards and serves video assets", async 
   assert.equal([...section.matchAll(/<article class="project-card">/g)].length, 3);
   assert.ok(section.includes("Anexos do Outlook para o OneDrive"));
   assert.ok(section.includes("Gerador de etiquetas em PDF"));
-  assert.ok(section.includes("Classificação de PDFs com IA e controle de prazos"));
-  assert.doesNotMatch(section, /V\.tal/i);
+  assert.ok(
+    section.includes("Classificação de boletos em PDF por regras e pontuação"),
+  );
+  assert.doesNotMatch(section, /V\.tal|AI Builder/i);
   const video = await fetch(`${base}/assets/power-automate-anexos.mp4`, {
     method: "HEAD",
   });
