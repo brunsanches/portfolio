@@ -28,7 +28,7 @@ for (const file of [
 for (const page of pages) {
   const html = await readFile(page, "utf8");
   const mirror = html.replace(
-    /\b(href|src)="\.\/([^"#]+)"/g,
+    /\b(href|src|poster)="\.\/([^"#]+)"/g,
     (original, attribute, file) => {
       if (pages.includes(file)) return original;
       return `${attribute}="../${file}"`;

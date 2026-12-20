@@ -13,6 +13,8 @@ const mime = {
   ".png": "image/png",
   ".webp": "image/webp",
   ".gif": "image/gif",
+  ".mp4": "video/mp4",
+  ".vtt": "text/vtt; charset=utf-8",
   ".ttf": "font/ttf",
   ".pdf": "application/pdf",
   ".webmanifest": "application/manifest+json",
@@ -44,9 +46,49 @@ http
       }
       if (!(await stat(file)).isFile()) throw new Error("Not a file");
       const content = await readFile(file);
+      const contentType = mime[extname(file)] || "application/octet-stream";
+      const range = request.headers.range;
+      const match = range && /^bytes=(\d*)-(\d*)$/i.exec(range.trim());
+      if (match && (match[1] || match[2])) {
+        let start;
+        let end;
+        if (!match[1]) {
+          const suffix = Number(match[2]);
+          if (suffix === 0) {
+            response
+              .writeHead(416, { "Content-Range": `bytes */${content.length}` })
+              .end();
+            return;
+          }
+          start = Math.max(0, content.length - suffix);
+          end = content.length - 1;
+        } else {
+          start = Number(match[1]);
+          end = match[2]
+            ? Math.min(Number(match[2]), content.length - 1)
+            : content.length - 1;
+        }
+        if (start >= content.length || start > end) {
+          response
+            .writeHead(416, { "Content-Range": `bytes */${content.length}` })
+            .end();
+          return;
+        }
+        const chunk = content.subarray(start, end + 1);
+        response.writeHead(206, {
+          "Content-Type": contentType,
+          "Content-Length": chunk.length,
+          "Content-Range": `bytes ${start}-${end}/${content.length}`,
+          "Accept-Ranges": "bytes",
+          "Cache-Control": "no-cache",
+        });
+        response.end(request.method === "HEAD" ? undefined : chunk);
+        return;
+      }
       response.writeHead(200, {
-        "Content-Type": mime[extname(file)] || "application/octet-stream",
+        "Content-Type": contentType,
         "Content-Length": content.length,
+        "Accept-Ranges": "bytes",
         "Cache-Control": "no-cache",
       });
       response.end(request.method === "HEAD" ? undefined : content);
