@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101720" />
+    <meta
+      name="description"
+      content="Como Bruno Sanches criou uma automação RPA sem IA e com custo zero no Power Automate Desktop para classificar boletos em PDF por regras de pontuação em cerca de 10 segundos."
+    />
+    <meta
+      property="og:title"
+      content="Classificação automática de boletos em PDF | Bruno Sanches"
+    />
+    <meta
+      property="og:description"
+      content="Regras de pontuação, validação de código de barras e roteamento em 3 destinos — sem IA, sem custo adicional e com ~10 segundos por boleto."
+    />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="pt_BR" />
+    <title>Classificação automática de boletos em PDF | Bruno Sanches</title>
+    <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./assets/icon-192.png" />
+    <link
+      rel="manifest"
+      href="./site.webmanifest"
+      crossorigin="use-credentials"
+    />
+    <link
+      rel="preload"
+      href="./assets/inter.ttf"
+      as="font"
+      type="font/ttf"
+      crossorigin
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./case-study.css" />
+    <link rel="stylesheet" href="./eleven-brain.css" />
+    <link rel="stylesheet" href="./project-cases.css" />
+    <link rel="stylesheet" href="./motion.css" />
+    <script src="./motion.js" defer></script>
+  </head>
+  <body class="case-page engineering-page">
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <header class="case-header">
+      <a
+        class="monogram"
+        href="./index.html"
+        aria-label="Bruno Sanches, voltar ao portfólio"
+        >BS<span>.</span></a
+      >
+      <a class="case-back" href="./index.html#automacoes"
+        ><span aria-hidden="true">←</span> Voltar às automações</a
+      >
+    </header>
+    <main id="conteudo" class="case-main">
+      <section class="case-hero" aria-labelledby="case-title">
+        <p class="eyebrow">
+          BRUNO SANCHES / AUTOMAÇÃO RPA SEM IA / 2026
+        </p>
+        <div class="case-hero-grid">
+          <div>
+            <h1 id="case-title">Classificação de boletos<span>.</span></h1>
+            <p class="case-subtitle">
+              Sem modelo de IA.<br /><strong
+                >Custo zero e ~10 segundos por boleto.</strong
+              >
+            </p>
+            <p class="case-lead">
+              Imagine um processo repetitivo da sua empresa: sabia que o ato de
+              tratar um boleto ou cadastrar um pedido pode ser automatizado?
+              Este fluxo comprova que é possível fazer isso sem custo adicional,
+              usando regras determinísticas de pontuação no Power Automate
+              Desktop para gerar um ganho real de eficiência no dia a dia.
+            </p>
+            <div class="case-actions">
+              <a class="case-primary" href="#demonstracao"
+                >Ver o fluxo em vídeo <span aria-hidden="true">↓</span></a
+              >
+              <a href="#funcionamento"
+                >Entender a pontuação <span aria-hidden="true">↓</span></a
+              >
+            </div>
+          </div>
+          <aside class="case-event" aria-label="Eficiência estimada da automação">
+            <p class="small-label">ESTIMATIVA ILUSTRATIVA DE EFICIÊNCIA</p>
+            <p class="event-location label-result">
+              ~10s<span>por boleto · custo zero sem IA</span>
+            </p>
+            <h2>Menos triagem manual.<br />Mais controle em cada etapa.</h2>
+            <dl class="event-details">
+              <div>
+                <dt>Rotina manual</dt>
+                <dd>Até 30 min/dia · 2h30/sem · ~110h/ano</dd>
+              </div>
+              <div>
+                <dt>3 destinos</dt>
+                <dd>Processados, a revisar ou não é boleto</dd>
+              </div>
+            </dl>
+            <a href="#destinos"
+              >Ver os 3 destinos <span aria-hidden="true">↓</span></a
+            >
+          </aside>
+        </div>
+        <dl class="case-facts">
+          <div>
+            <dt>Abordagem</dt>
+            <dd>RPA por regras e pontuação (sem IA)</dd>
+          </div>
+          <div>
+            <dt>Ferramentas</dt>
+            <dd>Power Automate e Power Automate Desktop</dd>
+          </div>
+          <div>
+            <dt>Tempo médio</dt>
+            <dd>~10 segundos por boleto até o Excel</dd>
+          </div>
+          <div>
+            <dt>Escopo público</dt>
+            <dd>Arquitetura genérica · dados fictícios</dd>
+          </div>
+        </dl>
+      </section>
+      <nav class="story-nav" aria-label="Conteúdo do estudo de caso">
+        <a href="#historia">A ideia</a
+        ><a href="#funcionamento">Como funciona</a
+        ><a href="#demonstracao">O fluxo em vídeo</a
+        ><a href="#destinos">Os 3 destinos</a
+        ><a href="#aprendizados">O que ficou</a>
+      </nav>
+      <section
+        id="historia"
+        class="story-section"
+        aria-labelledby="history-title"
+      >
+        <div class="story-heading">
+          <p class="eyebrow">01 / A IDEIA</p>
+          <h2 id="history-title">
+            Imagine um processo repetitivo<br /><span
+              >que roda sozinho e sem custo.</span
+            >
+          </h2>
+        </div>
+        <div class="story-prose">
+          <p>
+            Abrir e-mails, baixar anexos em PDF, conferir se o arquivo é um
+            boleto e copiar cada dado para uma planilha parece simples quando
+            acontece uma vez. Em uma estimativa ilustrativa, uma rotina manual
+            de até 30 minutos por dia representa 2h30 por semana, cerca de 11
+            horas por mês e perto de 110 horas por ano dedicadas a trabalho
+            mecânico.
+          </p>
+          <p>
+            A princípio, o plano era usar um modelo de IA para ler os PDFs e
+            classificar os documentos. Ao analisar a estrutura dos arquivos,
+            ficou claro que era possível resolver o problema sem esse recurso:
+            um boleto reúne palavras-chave previsíveis e código de barras.
+            Trocar a IA por regras de pontuação no Power Automate Desktop zerou
+            os custos da automação.
+          </p>
+          <p>
+            Com o fluxo em produção, extrair as informações do boleto e
+            alimentar o Excel passou a levar em média 10 segundos por documento
+            — com separação automática de exceções para que nenhum arquivo se
+            perca no caminho.
+          </p>
+        </div>
+      </section>
+      <section
+        id="funcionamento"
+        class="story-section"
+        aria-labelledby="flow-title"
+      >
+        <div class="story-heading">
+          <p class="eyebrow">02 / A CONSTRUÇÃO</p>
+          <h2 id="flow-title">
+            Regras claras.<br /><span>Pontuação, extração e validação.</span>
+          </h2>
+        </div>
+        <ol class="flow-steps">
+          <li>
+            <span aria-hidden="true">01</span>
+            <h3>Monitorar e filtrar e-mails</h3>
+            <p>
+              A automação monitora a caixa de entrada, filtra e-mails que contêm
+              anexo terminado em .pdf e direciona cada documento para pastas
+              selecionadas.
+            </p>
+          </li>
+          <li>
+            <span aria-hidden="true">02</span>
+            <h3>Pontuar o texto do PDF</h3>
+            <p>
+              No Power Automate Desktop, todo o texto do PDF vai para uma
+              variável e soma pontos por palavras-chave — como “boleto” (+3),
+              “vencimento” (+2) e “beneficiário” (+2).
+            </p>
+          </li>
+          <li>
+            <span aria-hidden="true">03</span>
+            <h3>Validar boleto (&gt;5 + barras)</h3>
+            <p>
+              Se a pontuação passa de 5 e o documento contém código de barras, o
+              fluxo reconhece como boleto e move o arquivo para “Boletos a
+              analisar”.
+            </p>
+          </li>
+          <li>
+            <span aria-hidden="true">04</span>
+            <h3>Extrair campos e armazenar</h3>
+            <p>
+              O fluxo identifica tipo de despesa, data de emissão, data de
+              vencimento, código de pagamento e link do PDF, gravando no destino
+              (banco de dados, Excel, SharePoint ou outro).
+            </p>
+          </li>
+        </ol>
+      </section>
+      <section
+        id="demonstracao"
+        class="story-section"
+        aria-labelledby="demo-title"
+      >
+        <div class="story-heading">
+          <p class="eyebrow">03 / O FLUXO EM VÍDEO</p>
+          <h2 id="demo-title">
+            Da chegada do e-mail<br /><span>ao registro estruturado.</span>
+          </h2>
+          <p>
+            Demonstração ilustrativa de 40 segundos com dados fictícios,
+            mostrando a lógica completa de pontuação, extração e roteamento.
+          </p>
+        </div>
+        <figure class="engineering-preview case-video-preview">
+          <video
+            controls
+            preload="metadata"
+            playsinline
+            poster="./assets/fluxo-boletos-poster.webp"
+            width="1280"
+            height="720"
+            aria-label="Demonstração ilustrativa de 40 segundos do fluxo de classificação automática de boletos em PDF com regras de pontuação e custo zero"
+          >
+            <source src="./assets/fluxo-boletos.mp4" type="video/mp4" />
+            Seu navegador não suporta a reprodução de vídeo.
+          </video>
+          <figcaption>
+            Fluxo ilustrativo de 40 segundos com dados fictícios — Power
+            Automate + Power Automate Desktop, sem uso de IA.
+          </figcaption>
+        </figure>
+        <div class="product-context">
+          <div>
+            <h3>Por que sem IA?</h3>
+            <p>
+              Regras de pontuação e validação de código de barras são
+              determinísticas, auditáveis e não geram custo recorrente por
+              documento. Quando a estrutura é conhecida, a engenharia simples
+              entrega mais eficiência por menos.
+            </p>
+          </div>
+          <div>
+            <h3>Escopo público e confidencialidade</h3>
+            <p>
+              Para respeitar confidencialidade, esta página e o vídeo exibem
+              apenas a arquitetura genérica com dados fictícios — sem nomes de
+              clientes, sistemas internos, volumes reais ou capturas de tela.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section
+        id="destinos"
+        class="story-section"
+        aria-labelledby="destinations-title"
+      >
+        <div class="story-heading">
+          <p class="eyebrow">04 / ROTEAMENTO FINAL</p>
+          <h2 id="destinations-title">
+            Nenhum arquivo se perde:<br /><span>três destinos bem definidos.</span>
+          </h2>
+        </div>
+        <div class="learning-grid">
+          <article>
+            <p class="small-label">DESTINO 01</p>
+            <h3>Boletos processados</h3>
+            <p>
+              Documentos classificados como boleto com todas as variáveis
+              obrigatórias preenchidas corretamente no armazenamento (banco de
+              dados, Excel, SharePoint ou outro).
+            </p>
+          </article>
+          <article>
+            <p class="small-label">DESTINO 02</p>
+            <h3>Boletos a revisar</h3>
+            <p>
+              Boletos válidos em que algum campo obrigatório não foi preenchido
+              no local de armazenamento — isolados automaticamente para
+              conferência humana rápida.
+            </p>
+          </article>
+          <article>
+            <p class="small-label">DESTINO 03</p>
+            <h3>Não é boleto</h3>
+            <p>
+              Anexos em PDF que não atingiram pontuação acima de 5 ou não
+              possuem código de barras, mantendo a fila de pagamentos limpa.
+            </p>
+          </article>
+        </div>
+      </section>
+      <section
+        id="aprendizados"
+        class="story-section"
+        aria-labelledby="learning-title"
+      >
+        <div class="story-heading">
+          <p class="eyebrow">05 / O QUE FICOU</p>
+          <h2 id="learning-title">
+            Eficiência real começa<br /><span
+              >escolhendo a ferramenta certa.</span
+            >
+          </h2>
+        </div>
+        <div class="learning-grid">
+          <article>
+            <p class="small-label">CUSTO ZERO</p>
+            <h3>Questionar antes de pagar por IA</h3>
+            <p>
+              Nem todo problema de leitura de documentos exige um modelo pago.
+              Validar regras de pontuação primeiro zerou o custo da automação.
+            </p>
+          </article>
+          <article>
+            <p class="small-label">RESILIÊNCIA</p>
+            <h3>Tratar exceções no desenho</h3>
+            <p>
+              Separar “Boletos a revisar” garante que uma variável ausente nunca
+              passe despercebida nem interrompa o restante do processamento.
+            </p>
+          </article>
+          <article>
+            <p class="small-label">ESCALA NO DIA A DIA</p>
+            <h3>Minutos economizados viram horas</h3>
+            <p>
+              Trocar uma rotina diária de até 30 minutos por ~10 segundos por
+              boleto libera tempo para análise em vez de digitação repetitiva.
+            </p>
+          </article>
+        </div>
+      </section>
+      <section class="case-contact" aria-labelledby="case-contact-title">
+        <p class="eyebrow">RPA + REGRAS + EFICIÊNCIA</p>
+        <h2 id="case-contact-title">
+          Um processo repetitivo.<br /><span>Uma automação sem custo.</span>
+        </h2>
+        <p>
+          Quer conversar sobre automação de processos ou sobre uma oportunidade
+          em Dados, BI ou Analytics?
+        </p>
+        <div class="case-actions">
+          <a
+            class="case-primary"
+            href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=brunosanches0816%40gmail.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Enviar pelo Gmail <span aria-hidden="true">↗</span></a
+          ><a href="mailto:brunosanches0816@gmail.com"
+            >Outro app de e-mail <span aria-hidden="true">↗</span></a
+          ><a href="./index.html#automacoes"
+            >Ver todas as automações <span aria-hidden="true">→</span></a
+          >
+        </div>
+      </section>
+    </main>
+    <footer class="case-footer">
+      <span>© 2026 Bruno Sanches</span
+      ><a href="./index.html#automacoes"
+        >Voltar às automações <span aria-hidden="true">↗</span></a
+      >
+    </footer>
+    <script data-goatcounter="https://brunoportfolio.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  </body>
+</html>
