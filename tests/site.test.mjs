@@ -134,6 +134,18 @@ test("automations section lists all three cards and serves video assets", async 
   });
   assert.equal(video.status, 200);
   assert.equal(video.headers.get("content-type"), "video/mp4");
+  assert.equal(video.headers.get("accept-ranges"), "bytes");
+  const totalBytes = Number(video.headers.get("content-length"));
+  const partial = await fetch(`${base}/assets/power-automate-anexos.mp4`, {
+    headers: { Range: "bytes=0-1" },
+  });
+  assert.equal(partial.status, 206);
+  assert.equal(partial.headers.get("content-range"), `bytes 0-1/${totalBytes}`);
+  assert.equal((await partial.arrayBuffer()).byteLength, 2);
+  const invalidRange = await fetch(`${base}/assets/power-automate-anexos.mp4`, {
+    headers: { Range: `bytes=${totalBytes + 10}-` },
+  });
+  assert.equal(invalidRange.status, 416);
   const captions = await fetch(`${base}/assets/power-automate-anexos.vtt`);
   assert.equal(captions.status, 200);
   assert.match(captions.headers.get("content-type"), /text\/vtt/);
