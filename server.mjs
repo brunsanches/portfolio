@@ -48,14 +48,8 @@ http
       const content = await readFile(file);
       const contentType = mime[extname(file)] || "application/octet-stream";
       const range = request.headers.range;
-      if (range) {
-        const match = /^bytes=(\d*)-(\d*)$/.exec(range);
-        if (!match || (!match[1] && !match[2])) {
-          response
-            .writeHead(416, { "Content-Range": `bytes */${content.length}` })
-            .end();
-          return;
-        }
+      const match = range && /^bytes=(\d*)-(\d*)$/i.exec(range.trim());
+      if (match && (match[1] || match[2])) {
         let start;
         let end;
         if (!match[1]) {
