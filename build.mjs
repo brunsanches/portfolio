@@ -5,6 +5,7 @@ const pages = [
   "saneducoin.html",
   "eleven-brain.html",
   "gerador-etiquetas.html",
+  "classificacao-boletos.html",
   "erp-barbearia.html",
 ];
 

@@ -10,6 +10,7 @@ const caseStudies = [
   "saneducoin.html",
   "eleven-brain.html",
   "gerador-etiquetas.html",
+  "classificacao-boletos.html",
   "erp-barbearia.html",
 ];
 
@@ -110,7 +111,10 @@ test("manifest icons are available without external services", async () => {
 });
 
 test("case studies are linked from the portfolio and return to it", () => {
-  const returnSection = new Map([["gerador-etiquetas.html", "automacoes"]]);
+  const returnSection = new Map([
+    ["gerador-etiquetas.html", "automacoes"],
+    ["classificacao-boletos.html", "automacoes"],
+  ]);
   for (const path of caseStudies) {
     assert.ok(html.includes(`href="./${path}"`));
     const section = returnSection.get(path) || "projetos";
@@ -157,6 +161,14 @@ test("automations section lists all three cards and serves video assets", async 
   assert.equal(captions.status, 200);
   assert.match(captions.headers.get("content-type"), /text\/vtt/);
   assert.match(await captions.text(), /^WEBVTT/);
+  const boletosPage = pages.get("/classificacao-boletos.html");
+  assert.ok(boletosPage, "Missing /classificacao-boletos.html");
+  assert.doesNotMatch(boletosPage, /V\.tal|AI Builder/i);
+  const boletosVideo = await fetch(`${base}/assets/fluxo-boletos.mp4`, {
+    method: "HEAD",
+  });
+  assert.equal(boletosVideo.status, 200);
+  assert.equal(boletosVideo.headers.get("content-type"), "video/mp4");
 });
 
 test("GoatCounter is loaded once on all pages and their v2 mirrors", async () => {

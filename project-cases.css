@@ -46,6 +46,50 @@
   background: #fff;
   padding: 20px;
 }
+.case-video-preview video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: #0d1624;
+}
+.video-transcript {
+  margin-top: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: 14px 18px;
+}
+.video-transcript summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  cursor: pointer;
+  font-size: 11px;
+  color: var(--text);
+}
+.video-transcript summary::-webkit-details-marker {
+  display: none;
+}
+.video-transcript[open] summary span {
+  transform: rotate(45deg);
+}
+.video-transcript ol {
+  margin: 14px 0 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 10px;
+  color: var(--text-muted);
+  font-size: 11px;
+  line-height: 1.85;
+}
+.video-transcript strong {
+  color: var(--text);
+}
 @media (max-width: 700px) {
   .label-output > a {
     padding: 8px;
