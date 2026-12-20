@@ -14,7 +14,7 @@
     />
     <meta
       property="og:description"
-      content="Regras de pontuação, validação de código de barras e roteamento em 3 destinos — sem IA, sem custo adicional e com ~10 segundos por boleto."
+      content="Regras de pontuação, validação de código de barras e roteamento em 3 destinos: sem IA, sem custo adicional e com cerca de 10 segundos por boleto."
     />
     <meta property="og:type" content="article" />
     <meta property="og:locale" content="pt_BR" />
@@ -63,15 +63,15 @@
             <h1 id="case-title">Classificação de boletos<span>.</span></h1>
             <p class="case-subtitle">
               Sem modelo de IA.<br /><strong
-                >Custo zero e ~10 segundos por boleto.</strong
+                >Custo zero e média de 10 segundos por boleto.</strong
               >
             </p>
             <p class="case-lead">
               Imagine um processo repetitivo da sua empresa: sabia que o ato de
               tratar um boleto ou cadastrar um pedido pode ser automatizado?
               Este fluxo comprova que é possível fazer isso sem custo adicional,
-              usando regras determinísticas de pontuação no Power Automate
-              Desktop para gerar um ganho real de eficiência no dia a dia.
+              usando regras de pontuação no Power Automate Desktop para ganhar
+              velocidade e organização.
             </p>
             <div class="case-actions">
               <a class="case-primary" href="#demonstracao"
@@ -85,13 +85,13 @@
           <aside class="case-event" aria-label="Eficiência estimada da automação">
             <p class="small-label">ESTIMATIVA ILUSTRATIVA DE EFICIÊNCIA</p>
             <p class="event-location label-result">
-              ~10s<span>por boleto · custo zero sem IA</span>
+              10s<span>em média por boleto · custo zero sem IA</span>
             </p>
             <h2>Menos triagem manual.<br />Mais controle em cada etapa.</h2>
             <dl class="event-details">
               <div>
                 <dt>Rotina manual</dt>
-                <dd>Até 30 min/dia · 2h30/sem · ~110h/ano</dd>
+                <dd>Até 30 min/dia · 2h30/sem · cerca de 110h/ano</dd>
               </div>
               <div>
                 <dt>3 destinos</dt>
@@ -114,7 +114,7 @@
           </div>
           <div>
             <dt>Tempo médio</dt>
-            <dd>~10 segundos por boleto até o Excel</dd>
+            <dd>Média de 10 segundos por boleto até o Excel</dd>
           </div>
           <div>
             <dt>Escopo público</dt>
@@ -161,8 +161,8 @@
           </p>
           <p>
             Com o fluxo em produção, extrair as informações do boleto e
-            alimentar o Excel passou a levar em média 10 segundos por documento
-            — com separação automática de exceções para que nenhum arquivo se
+            alimentar o Excel passou a levar em média 10 segundos por documento,
+            separando automaticamente as exceções para que nenhum arquivo se
             perca no caminho.
           </p>
         </div>
@@ -193,7 +193,7 @@
             <h3>Pontuar o texto do PDF</h3>
             <p>
               No Power Automate Desktop, todo o texto do PDF vai para uma
-              variável e soma pontos por palavras-chave — como “boleto” (+3),
+              variável e soma pontos por palavras-chave, como “boleto” (+3),
               “vencimento” (+2) e “beneficiário” (+2).
             </p>
           </li>
@@ -247,8 +247,8 @@
             Seu navegador não suporta a reprodução de vídeo.
           </video>
           <figcaption>
-            Fluxo ilustrativo de 40 segundos (sem áudio) com dados fictícios —
-            Power Automate + Power Automate Desktop, sem uso de IA.
+            Fluxo ilustrativo de 40 segundos (sem áudio) com dados fictícios.
+            Power Automate e Power Automate Desktop, sem uso de IA.
           </figcaption>
           <details id="video-boletos-descricao" class="video-transcript">
             <summary>
@@ -263,9 +263,9 @@
               </li>
               <li>
                 <strong>Captura (02/07):</strong> filtra a caixa de entrada pela
-                extensão .pdf — ignorando e-mails sem anexo ou com .xlsx — e
-                salva o arquivo fictício <code>boleto-exemplo.pdf</code> na
-                pasta de entrada.
+                extensão .pdf (ignorando e-mails sem anexo ou com .xlsx) e salva
+                o arquivo fictício <code>boleto-exemplo.pdf</code> na pasta de
+                entrada.
               </li>
               <li>
                 <strong>Pontuação (03/07):</strong> guarda o texto do PDF em uma
@@ -274,8 +274,8 @@
                 exemplo.
               </li>
               <li>
-                <strong>Classificação (04/07):</strong> exige duas condições —
-                pontuação acima de 5 e presença de código de barras — para
+                <strong>Classificação (04/07):</strong> exige duas condições
+                (pontuação acima de 5 e presença de código de barras) para
                 enviar o arquivo a “Boletos a analisar”; se uma falhar, marca
                 como “Não é boleto”.
               </li>
@@ -287,14 +287,15 @@
               </li>
               <li>
                 <strong>Roteamento (06/07):</strong> direciona cada PDF conforme
-                a validação — completo vai para “Boletos processados”, com campo
+                a validação: completo vai para “Boletos processados”, com campo
                 obrigatório ausente vai para “Boletos a revisar” e fora da regra
                 vai para “Não é boleto”.
               </li>
               <li>
                 <strong>Resultado (07/07):</strong> compara o tempo médio da
-                automação (~10 s por boleto) com a estimativa ilustrativa da
-                rotina manual (até 30 min por dia), sem IA e com custo zero.
+                automação (cerca de 10 s por boleto) com a estimativa
+                ilustrativa da rotina manual (até 30 min por dia), sem IA e com
+                custo zero.
               </li>
             </ol>
           </details>
@@ -304,16 +305,16 @@
             <h3>Por que sem IA?</h3>
             <p>
               Regras de pontuação e validação de código de barras são
-              determinísticas, auditáveis e não geram custo recorrente por
-              documento. Quando a estrutura é conhecida, a engenharia simples
-              entrega mais eficiência por menos.
+              previsíveis, fáceis de conferir e não geram custo recorrente por
+              documento. Quando a estrutura é conhecida, a solução simples
+              resolve com menos custo.
             </p>
           </div>
           <div>
             <h3>Escopo público e confidencialidade</h3>
             <p>
               Para respeitar confidencialidade, esta página e o vídeo exibem
-              apenas a arquitetura genérica com dados fictícios — sem nomes de
+              apenas a arquitetura genérica com dados fictícios, sem nomes de
               clientes, sistemas internos, volumes reais ou capturas de tela.
             </p>
           </div>
@@ -345,7 +346,7 @@
             <h3>Boletos a revisar</h3>
             <p>
               Boletos válidos em que algum campo obrigatório não foi preenchido
-              no local de armazenamento — isolados automaticamente para
+              no local de armazenamento, isolados automaticamente para
               conferência humana rápida.
             </p>
           </article>
@@ -390,11 +391,12 @@
             </p>
           </article>
           <article>
-            <p class="small-label">ESCALA NO DIA A DIA</p>
+            <p class="small-label">GANHO NA ROTINA</p>
             <h3>Minutos economizados viram horas</h3>
             <p>
-              Trocar uma rotina diária de até 30 minutos por ~10 segundos por
-              boleto libera tempo para análise em vez de digitação repetitiva.
+              Trocar uma rotina diária de até 30 minutos por cerca de 10
+              segundos por boleto libera tempo para análise em vez de digitação
+              repetitiva.
             </p>
           </article>
         </div>
