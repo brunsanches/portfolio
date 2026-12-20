@@ -687,9 +687,58 @@ main {
   object-fit: cover;
   object-position: top;
 }
-.label-preview {
+.label-preview,
+.automation-video-preview,
+.automation-flow-preview {
   padding: 25px;
   background: var(--preview-dark);
+}
+.video-frame {
+  margin-top: 20px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  overflow: hidden;
+  background: #0d1624;
+}
+.video-frame video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  background: #0d1624;
+}
+.flow-diagram {
+  list-style: none;
+  margin: 22px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+.flow-step {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 13px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.flow-step-index {
+  font:
+    400 8px/1.4 ui-monospace,
+    monospace;
+  color: var(--accent);
+}
+.flow-step strong {
+  font-size: 11px;
+  line-height: 1.4;
+  font-weight: 600;
+}
+.flow-step > span:last-child {
+  font-size: 9px;
+  line-height: 1.65;
+  color: var(--text-muted);
 }
 .label-preview-head {
   display: flex;
@@ -1305,7 +1354,9 @@ main {
   .inline-link {
     font-size: 12px;
   }
-  .label-preview {
+  .label-preview,
+  .automation-video-preview,
+  .automation-flow-preview {
     padding: 30px;
   }
   .label-process {
@@ -1667,8 +1718,21 @@ main {
   .project-card + .project-card {
     margin-top: 24px;
   }
-  .label-preview {
+  .label-preview,
+  .automation-video-preview,
+  .automation-flow-preview {
     padding: 22px 19px;
+  }
+  .video-frame {
+    margin-top: 16px;
+  }
+  .flow-diagram {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 16px;
+    gap: 8px;
+  }
+  .flow-step {
+    padding: 11px 10px;
   }
   .label-preview-head {
     display: block;

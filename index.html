@@ -80,6 +80,9 @@
             <a class="nav-link" href="#projetos"
               ><span aria-hidden="true"></span>Projetos selecionados</a
             >
+            <a class="nav-link" href="#automacoes"
+              ><span aria-hidden="true"></span>Automações</a
+            >
             <a class="nav-link" href="#experiencia"
               ><span aria-hidden="true"></span>Experiência</a
             >
@@ -446,89 +449,6 @@
           </article>
           <article class="project-card">
             <a
-              class="project-preview label-preview"
-              href="./gerador-etiquetas.html"
-              aria-label="Conhecer a história do gerador de etiquetas em PDF"
-              ><div class="label-preview-head">
-                <span class="project-kind">AUTOMAÇÃO EM PYTHON</span
-                ><span class="label-process"
-                  >Excel <span aria-hidden="true">→</span> Pandas
-                  <span aria-hidden="true">→</span> PDF</span
-                >
-              </div>
-              <img
-                src="./assets/etiquetas.png"
-                alt="Exemplo real do gerador: duas etiquetas com código de barras usando dados fictícios"
-                width="1000"
-                height="247"
-                loading="lazy"
-              /><span class="preview-footnote"
-                >Saída do programa · dados de exemplo</span
-              ></a
-            >
-            <div class="project-body">
-              <div class="project-title-row">
-                <h3>Gerador de etiquetas em PDF</h3>
-                <span class="project-year">2026</span>
-              </div>
-              <p>
-                Automação criada durante meu estágio na
-                <a
-                  class="institution-link"
-                  href="https://sekaidistribuidora.com.br/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >Sekai</a
-                >: lê uma planilha e gera etiquetas padronizadas com código
-                de barras, prontas para impressão.
-              </p>
-              <p class="project-outcome">
-                <span aria-hidden="true">↗</span> Mais de 4.000 etiquetas
-                geradas em minutos, substituindo um processo manual.
-              </p>
-              <ul
-                class="tech-tags"
-                aria-label="Tecnologias do gerador de etiquetas"
-              >
-                <li>Python</li>
-                <li>Pandas</li>
-                <li>ReportLab</li>
-                <li>Code 128</li>
-              </ul>
-              <details>
-                <summary>
-                  Contexto e construção <span aria-hidden="true">+</span>
-                </summary>
-                <div class="project-details">
-                  <h4>O problema</h4>
-                  <p>
-                    A geração manual de etiquetas de estoque consumia tempo e
-                    dificultava a padronização dos registros.
-                  </p>
-                  <h4>A solução e meu papel</h4>
-                  <p>
-                    Criei do zero um programa em Python que lê os dados com
-                    Pandas e gera o PDF com ReportLab. O fluxo preserva códigos,
-                    trata células vazias e permite gerar um item ou o lote
-                    completo.
-                  </p>
-                </div>
-              </details>
-              <div class="project-actions">
-                <a class="case-study-action" href="./gerador-etiquetas.html"
-                  >História do projeto <span aria-hidden="true">→</span></a
-                >
-                <a
-                  href="https://github.com/brunsanches/pdf-barcode-generator"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >Ver projeto no GitHub <span aria-hidden="true">↗</span></a
-                >
-              </div>
-            </div>
-          </article>
-          <article class="project-card">
-            <a
               class="project-preview desktop-preview barber-preview"
               href="./erp-barbearia.html"
               aria-label="Conhecer o projeto acadêmico ERP Barbearia Estúdio XXI"
@@ -614,12 +534,279 @@
           >
         </section>
         <section
+          id="automacoes"
+          class="content-section"
+          aria-labelledby="automations-title"
+        >
+          <div class="section-title">
+            <span aria-hidden="true">03</span>
+            <h2 id="automations-title">Automações</h2>
+            <i aria-hidden="true"></i>
+          </div>
+          <p class="section-description">
+            Fluxos construídos para eliminar trabalho manual repetitivo,
+            padronizar entregas e integrar e-mail, planilhas, documentos e IA.
+          </p>
+          <article class="project-card">
+            <div class="project-preview automation-video-preview">
+              <div class="label-preview-head">
+                <span class="project-kind"
+                  >POWER AUTOMATE · DEMONSTRAÇÃO EM VÍDEO</span
+                ><span class="label-process"
+                  >Outlook <span aria-hidden="true">→</span> Power Automate
+                  <span aria-hidden="true">→</span> OneDrive</span
+                >
+              </div>
+              <div class="video-frame">
+                <video
+                  controls
+                  preload="metadata"
+                  playsinline
+                  poster="./assets/power-automate-anexos-poster.webp"
+                  width="1280"
+                  height="960"
+                  aria-label="Demonstração em vídeo de 50 segundos: fluxo no Power Automate salvando anexos do Outlook no OneDrive"
+                >
+                  <source
+                    src="./assets/power-automate-anexos.mp4"
+                    type="video/mp4"
+                  />
+                  <track
+                    kind="captions"
+                    src="./assets/power-automate-anexos.vtt"
+                    srclang="pt-BR"
+                    label="Português (Brasil)"
+                  />
+                  Seu navegador não suporta a reprodução de vídeo.
+                </video>
+              </div>
+              <span class="preview-footnote"
+                >Demonstração prática · 50s com áudio e legendas</span
+              >
+            </div>
+            <div class="project-body">
+              <div class="project-title-row">
+                <h3>Anexos do Outlook para o OneDrive</h3>
+                <span class="project-year">2026 · POWER AUTOMATE</span>
+              </div>
+              <p>
+                Fluxo automatizado que monitora a caixa de entrada do Outlook e
+                salva cada anexo recebido diretamente em uma pasta organizada no
+                OneDrive, sem intervenção manual.
+              </p>
+              <p class="project-outcome">
+                <span aria-hidden="true">↗</span> Elimina o download e o envio
+                manual de anexos, mantendo arquivos centralizados assim que
+                chegam por e-mail.
+              </p>
+              <ul
+                class="tech-tags"
+                aria-label="Tecnologias da automação de anexos do Outlook"
+              >
+                <li>Power Automate</li>
+                <li>Outlook</li>
+                <li>OneDrive</li>
+                <li>No-code</li>
+              </ul>
+              <details>
+                <summary>
+                  Como o fluxo funciona <span aria-hidden="true">+</span>
+                </summary>
+                <div class="project-details">
+                  <h4>O gatilho</h4>
+                  <p>
+                    Dispara automaticamente no Outlook sempre que um novo e-mail
+                    chega, com a opção de incluir anexos ativada.
+                  </p>
+                  <h4>A ação e o loop</h4>
+                  <p>
+                    Cria o arquivo na pasta de destino no OneDrive preservando o
+                    nome e o conteúdo de cada anexo. Quando chegam vários
+                    arquivos juntos, o Power Automate gera o laço
+                    automaticamente.
+                  </p>
+                </div>
+              </details>
+            </div>
+          </article>
+          <article class="project-card">
+            <a
+              class="project-preview label-preview"
+              href="./gerador-etiquetas.html"
+              aria-label="Conhecer a história do gerador de etiquetas em PDF"
+              ><div class="label-preview-head">
+                <span class="project-kind">AUTOMAÇÃO EM PYTHON</span
+                ><span class="label-process"
+                  >Excel <span aria-hidden="true">→</span> Pandas
+                  <span aria-hidden="true">→</span> PDF</span
+                >
+              </div>
+              <img
+                src="./assets/etiquetas.png"
+                alt="Exemplo real do gerador: duas etiquetas com código de barras usando dados fictícios"
+                width="1000"
+                height="247"
+                loading="lazy"
+              /><span class="preview-footnote"
+                >Saída do programa · dados de exemplo</span
+              ></a
+            >
+            <div class="project-body">
+              <div class="project-title-row">
+                <h3>Gerador de etiquetas em PDF</h3>
+                <span class="project-year">2026</span>
+              </div>
+              <p>
+                Automação criada durante meu estágio na
+                <a
+                  class="institution-link"
+                  href="https://sekaidistribuidora.com.br/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Sekai</a
+                >: lê uma planilha e gera etiquetas padronizadas com código de
+                barras, prontas para impressão.
+              </p>
+              <p class="project-outcome">
+                <span aria-hidden="true">↗</span> Mais de 4.000 etiquetas
+                geradas em minutos, substituindo um processo manual.
+              </p>
+              <ul
+                class="tech-tags"
+                aria-label="Tecnologias do gerador de etiquetas"
+              >
+                <li>Python</li>
+                <li>Pandas</li>
+                <li>ReportLab</li>
+                <li>Code 128</li>
+              </ul>
+              <details>
+                <summary>
+                  Contexto e construção <span aria-hidden="true">+</span>
+                </summary>
+                <div class="project-details">
+                  <h4>O problema</h4>
+                  <p>
+                    A geração manual de etiquetas de estoque consumia tempo e
+                    dificultava a padronização dos registros.
+                  </p>
+                  <h4>A solução e meu papel</h4>
+                  <p>
+                    Criei do zero um programa em Python que lê os dados com
+                    Pandas e gera o PDF com ReportLab. O fluxo preserva códigos,
+                    trata células vazias e permite gerar um item ou o lote
+                    completo.
+                  </p>
+                </div>
+              </details>
+              <div class="project-actions">
+                <a class="case-study-action" href="./gerador-etiquetas.html"
+                  >História do projeto <span aria-hidden="true">→</span></a
+                >
+                <a
+                  href="https://github.com/brunsanches/pdf-barcode-generator"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Ver projeto no GitHub <span aria-hidden="true">↗</span></a
+                >
+              </div>
+            </div>
+          </article>
+          <article class="project-card">
+            <div class="project-preview automation-flow-preview">
+              <div class="label-preview-head">
+                <span class="project-kind"
+                  >AUTOMAÇÃO COM IA · ARQUITETURA GENÉRICA</span
+                ><span class="label-process"
+                  >E-mail <span aria-hidden="true">→</span> IA
+                  <span aria-hidden="true">→</span> Planilha</span
+                >
+              </div>
+              <ol
+                class="flow-diagram"
+                aria-label="Etapas do fluxo genérico de classificação de PDFs com IA"
+              >
+                <li class="flow-step">
+                  <span class="flow-step-index" aria-hidden="true">01</span>
+                  <strong>E-mail</strong>
+                  <span>Monitora anexos em PDF</span>
+                </li>
+                <li class="flow-step">
+                  <span class="flow-step-index" aria-hidden="true">02</span>
+                  <strong>Classificação</strong>
+                  <span>Identifica o tipo de documento</span>
+                </li>
+                <li class="flow-step">
+                  <span class="flow-step-index" aria-hidden="true">03</span>
+                  <strong>Extração</strong>
+                  <span>Lê campos-chave e datas</span>
+                </li>
+                <li class="flow-step">
+                  <span class="flow-step-index" aria-hidden="true">04</span>
+                  <strong>Controle</strong>
+                  <span>Registra na planilha de prazos</span>
+                </li>
+              </ol>
+              <span class="preview-footnote"
+                >Arquitetura ilustrativa · sem dados, telas ou sistemas
+                internos</span
+              >
+            </div>
+            <div class="project-body">
+              <div class="project-title-row">
+                <h3>Classificação de PDFs com IA e controle de prazos</h3>
+                <span class="project-year">2026 · POWER AUTOMATE + IA</span>
+              </div>
+              <p>
+                Fluxo descrito de forma genérica: monitora e-mails com
+                documentos em PDF, classifica cada arquivo por categoria com IA
+                e extrai as informações essenciais para alimentar uma planilha
+                de controle de prazos.
+              </p>
+              <p class="project-outcome">
+                <span aria-hidden="true">↗</span> Reduz triagem manual de
+                documentos e padroniza o acompanhamento de prazos em uma única
+                base estruturada.
+              </p>
+              <ul
+                class="tech-tags"
+                aria-label="Tecnologias da automação de classificação de PDFs com IA"
+              >
+                <li>Power Automate</li>
+                <li>AI Builder</li>
+                <li>Excel</li>
+                <li>IA aplicada</li>
+              </ul>
+              <details>
+                <summary>
+                  Arquitetura e escopo público <span aria-hidden="true">+</span>
+                </summary>
+                <div class="project-details">
+                  <h4>Como funciona</h4>
+                  <p>
+                    Ao receber um e-mail com PDF, o fluxo aciona um modelo de IA
+                    para identificar a categoria do documento e extrair campos
+                    estruturados, gravando automaticamente uma nova linha na
+                    planilha de controle.
+                  </p>
+                  <h4>Escopo público</h4>
+                  <p>
+                    Para respeitar confidencialidade, esta apresentação traz
+                    apenas a arquitetura genérica do processo — sem nomes de
+                    clientes, sistemas internos, volumes ou capturas de tela.
+                  </p>
+                </div>
+              </details>
+            </div>
+          </article>
+        </section>
+        <section
           id="experiencia"
           class="content-section"
           aria-labelledby="experience-title"
         >
           <div class="section-title">
-            <span aria-hidden="true">03</span>
+            <span aria-hidden="true">04</span>
             <h2 id="experience-title">Experiência</h2>
             <i aria-hidden="true"></i>
           </div>
@@ -726,7 +913,7 @@
           aria-labelledby="education-title"
         >
           <div class="section-title">
-            <span aria-hidden="true">04</span>
+            <span aria-hidden="true">05</span>
             <h2 id="education-title">Formação & desenvolvimento</h2>
             <i aria-hidden="true"></i>
           </div>
@@ -771,7 +958,7 @@
           aria-labelledby="contact-title"
         >
           <div class="section-title">
-            <span aria-hidden="true">05</span>
+            <span aria-hidden="true">06</span>
             <h2 id="contact-title">Vamos conversar?</h2>
             <i aria-hidden="true"></i>
           </div>

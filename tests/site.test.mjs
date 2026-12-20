@@ -74,7 +74,7 @@ test("serves a Portuguese portfolio with working internal destinations", async (
 test("all referenced local files exist and the CV is an actual PDF", async () => {
   const urls = new Set(
     [...pages.values()].flatMap((document) =>
-      [...document.matchAll(/(?:src|href)="(\.\/[^"#]+)"/g)].map(
+      [...document.matchAll(/(?:src|href|poster)="(\.\/[^"#]+)"/g)].map(
         (match) => match[1],
       ),
     ),
@@ -110,10 +110,34 @@ test("manifest icons are available without external services", async () => {
 });
 
 test("case studies are linked from the portfolio and return to it", () => {
+  const returnSection = new Map([["gerador-etiquetas.html", "automacoes"]]);
   for (const path of caseStudies) {
     assert.ok(html.includes(`href="./${path}"`));
-    assert.match(pages.get(`/${path}`), /href="\.\/index\.html#projetos"/);
+    const section = returnSection.get(path) || "projetos";
+    assert.match(
+      pages.get(`/${path}`),
+      new RegExp(`href="\\./index\\.html#${section}"`),
+    );
   }
+});
+
+test("automations section lists all three cards and serves video assets", async () => {
+  const section = html.match(/<section\s+id="automacoes"[\s\S]+?<\/section>/)?.[0];
+  assert.ok(section, "Missing #automacoes section");
+  assert.equal([...section.matchAll(/<article class="project-card">/g)].length, 3);
+  assert.ok(section.includes("Anexos do Outlook para o OneDrive"));
+  assert.ok(section.includes("Gerador de etiquetas em PDF"));
+  assert.ok(section.includes("Classificação de PDFs com IA e controle de prazos"));
+  assert.doesNotMatch(section, /V\.tal/i);
+  const video = await fetch(`${base}/assets/power-automate-anexos.mp4`, {
+    method: "HEAD",
+  });
+  assert.equal(video.status, 200);
+  assert.equal(video.headers.get("content-type"), "video/mp4");
+  const captions = await fetch(`${base}/assets/power-automate-anexos.vtt`);
+  assert.equal(captions.status, 200);
+  assert.match(captions.headers.get("content-type"), /text\/vtt/);
+  assert.match(await captions.text(), /^WEBVTT/);
 });
 
 test("GoatCounter is loaded once on all pages and their v2 mirrors", async () => {
@@ -155,12 +179,12 @@ test("the portfolio and its v2 mirror share motion assets under /portfolio/", as
     assert.match(document, /<link rel="stylesheet" href="\.\.\/motion\.css" \/>/);
     assert.match(document, /<script src="\.\.\/motion\.js" defer><\/script>/);
     assert.equal(
-      document.replace(/\b(href|src)="\.\.\//g, '$1="./'),
+      document.replace(/\b(href|src|poster)="\.\.\//g, '$1="./'),
       original,
       v2Path,
     );
     for (const [, href] of document.matchAll(
-      /(?:href|src)="((?:#|\.\.?\/)[^"]+)"/g,
+      /(?:href|src|poster)="((?:#|\.\.?\/)[^"]+)"/g,
     )) {
       const target = new URL(href, base + mount + v2Path);
       assert.ok(target.pathname.startsWith(`${mount}/`), href);
