@@ -241,14 +241,63 @@
             width="1280"
             height="720"
             aria-label="Demonstração ilustrativa de 40 segundos do fluxo de classificação automática de boletos em PDF com regras de pontuação e custo zero"
+            aria-describedby="video-boletos-descricao"
           >
             <source src="./assets/fluxo-boletos.mp4" type="video/mp4" />
             Seu navegador não suporta a reprodução de vídeo.
           </video>
           <figcaption>
-            Fluxo ilustrativo de 40 segundos com dados fictícios — Power
-            Automate + Power Automate Desktop, sem uso de IA.
+            Fluxo ilustrativo de 40 segundos (sem áudio) com dados fictícios —
+            Power Automate + Power Automate Desktop, sem uso de IA.
           </figcaption>
+          <details id="video-boletos-descricao" class="video-transcript">
+            <summary>
+              Descrição textual do vídeo (7 cenas · 40s)
+              <span aria-hidden="true">+</span>
+            </summary>
+            <ol>
+              <li>
+                <strong>Visão geral (01/07):</strong> apresenta a classificação
+                automática de boletos por regras de pontuação, sem IA e com
+                custo zero, usando Power Automate e Power Automate Desktop.
+              </li>
+              <li>
+                <strong>Captura (02/07):</strong> filtra a caixa de entrada pela
+                extensão .pdf — ignorando e-mails sem anexo ou com .xlsx — e
+                salva o arquivo fictício <code>boleto-exemplo.pdf</code> na
+                pasta de entrada.
+              </li>
+              <li>
+                <strong>Pontuação (03/07):</strong> guarda o texto do PDF em uma
+                variável e soma pontos por palavra-chave (“boleto” +3,
+                “vencimento” +2, “beneficiário” +2), totalizando 7 pontos no
+                exemplo.
+              </li>
+              <li>
+                <strong>Classificação (04/07):</strong> exige duas condições —
+                pontuação acima de 5 e presença de código de barras — para
+                enviar o arquivo a “Boletos a analisar”; se uma falhar, marca
+                como “Não é boleto”.
+              </li>
+              <li>
+                <strong>Extração (05/07):</strong> captura da amostra fictícia
+                tipo de despesa (Serviços), emissão (01/06/2026), vencimento
+                (30/06/2026), código de pagamento (00000-DEMO, não pagável) e
+                link do PDF.
+              </li>
+              <li>
+                <strong>Roteamento (06/07):</strong> direciona cada PDF conforme
+                a validação — completo vai para “Boletos processados”, com campo
+                obrigatório ausente vai para “Boletos a revisar” e fora da regra
+                vai para “Não é boleto”.
+              </li>
+              <li>
+                <strong>Resultado (07/07):</strong> compara o tempo médio da
+                automação (~10 s por boleto) com a estimativa ilustrativa da
+                rotina manual (até 30 min por dia), sem IA e com custo zero.
+              </li>
+            </ol>
+          </details>
         </figure>
         <div class="product-context">
           <div>
