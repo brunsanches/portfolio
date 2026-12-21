@@ -647,7 +647,7 @@
     font-size: 75px;
   }
   .award-caption {
-    grid-column: 1/-1;
+    grid-column: 1;
     grid-row: 3;
     margin-top: 4px;
   }
