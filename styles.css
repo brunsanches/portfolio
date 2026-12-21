@@ -1214,6 +1214,8 @@ main {
     height: auto;
     min-height: 0;
     max-height: none;
+    overflow-y: visible;
+    overscroll-behavior: auto;
     padding: 42px 0 52px;
     border-bottom: 1px solid var(--border);
   }
