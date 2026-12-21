@@ -19,8 +19,8 @@
 .engineering-preview figcaption {
   margin-top: 14px;
   color: var(--text-muted);
-  font-size: 11px;
-  line-height: 1.9;
+  font-size: 13px;
+  line-height: 1.7;
 }
 .engineering-preview > a:hover {
   border-color: var(--accent);
@@ -71,7 +71,7 @@
   justify-content: space-between;
   gap: 16px;
   cursor: pointer;
-  font-size: 11px;
+  font-size: 14px;
   color: var(--text);
 }
 .video-transcript summary::-webkit-details-marker {
@@ -86,8 +86,8 @@
   display: grid;
   gap: 10px;
   color: var(--text-muted);
-  font-size: 11px;
-  line-height: 1.85;
+  font-size: 14px;
+  line-height: 1.75;
 }
 .video-transcript strong {
   color: var(--text);
@@ -97,6 +97,6 @@
     padding: 8px;
   }
   .engineering-preview figcaption {
-    font-size: 12px;
+    font-size: 13px;
   }
 }
