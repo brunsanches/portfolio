@@ -1,60 +1,60 @@
 WEBVTT
 
 1
-00:00:02.060 --> 00:00:05.878
+00:00:02.132 --> 00:00:06.004
 Quanto tempo você perde arrastando anexos do
 Outlook, um por um?
 
 2
-00:00:06.138 --> 00:00:08.069
-Dá pra automatizar essa tarefa.
+00:00:06.557 --> 00:00:08.590
+Sabia que dá para automatizar essa tarefa?
 
 3
-00:00:08.369 --> 00:00:12.126
+00:00:09.191 --> 00:00:12.900
 No Power Automate, crie um fluxo e escolha o
 gatilho do Outlook:
 
 4
-00:00:12.362 --> 00:00:13.789
+00:00:13.591 --> 00:00:14.811
 quando um novo e-mail chegar.
 
 5
-00:00:14.545 --> 00:00:17.234
+00:00:15.524 --> 00:00:18.916
 Ative a opção para incluir os anexos do e-mail.
 
 6
-00:00:17.991 --> 00:00:22.513
+00:00:19.498 --> 00:00:25.550
 No OneDrive, adicione a ação Criar arquivo e
 indique a pasta Anexos Outlook.
 
 7
-00:00:22.803 --> 00:00:25.493
-Use o nome do anexo no campo Nome do arquivo.
+00:00:26.323 --> 00:00:30.101
+Use o nome do anexo no campo Nome do arquivo
 
 8
-00:00:26.258 --> 00:00:28.213
-O loop é criado automaticamente.
+00:00:30.505 --> 00:00:33.259
+e o loop vai ser criado automaticamente.
 
 9
-00:00:28.978 --> 00:00:32.539
+00:00:34.067 --> 00:00:37.847
 Em Conteúdo do arquivo, selecione o conteúdo do
-anexo.
+anexo,
 
 10
-00:00:33.304 --> 00:00:35.713
-Salve o fluxo e inicie um teste manual.
+00:00:38.114 --> 00:00:41.292
+salve o fluxo e inicie um teste manual.
 
 11
-00:00:35.973 --> 00:00:40.320
+00:00:41.872 --> 00:00:47.114
 Envie um e-mail para você mesmo ou para qualquer
 outro e-mail com um arquivo de teste.
 
 12
-00:00:40.580 --> 00:00:44.685
+00:00:47.844 --> 00:00:51.635
 De volta ao Power Automate, confira se todas as
 etapas foram concluídas
 
 13
-00:00:44.685 --> 00:00:47.400
+00:00:52.024 --> 00:00:54.611
 e verifique se o arquivo apareceu na pasta
 certa.
