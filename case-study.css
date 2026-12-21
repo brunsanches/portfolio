@@ -1,12 +1,12 @@
 .case-page {
-  --case-width: 1080px;
-  font-size: 15px;
+  --case-width: 1600px;
+  font-size: clamp(15px, 0.95vw, 17px);
   line-height: 1.9;
 }
 .case-header,
 .case-main,
 .case-footer {
-  width: min(var(--case-width), calc(100% - 88px));
+  width: min(var(--case-width), calc(100% - clamp(40px, 7vw, 160px)));
   margin-inline: auto;
 }
 .case-header {
@@ -43,8 +43,8 @@
 }
 .case-hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 305px;
-  gap: 72px;
+  grid-template-columns: minmax(0, 1fr) clamp(305px, 24vw, 390px);
+  gap: clamp(48px, 5vw, 96px);
   align-items: center;
   margin-top: 24px;
 }

@@ -50,7 +50,9 @@
   display: block;
   width: 100%;
   height: auto;
+  max-height: 68vh;
   aspect-ratio: 16 / 9;
+  object-fit: contain;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: #0d1624;
