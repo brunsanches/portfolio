@@ -169,6 +169,9 @@ test("automations section lists all three cards and serves video assets", async 
   });
   assert.equal(boletosVideo.status, 200);
   assert.equal(boletosVideo.headers.get("content-type"), "video/mp4");
+  for (const [path, document] of pages) {
+    assert.doesNotMatch(document, /[—–~]/, `Unexpected dash or tilde in ${path}`);
+  }
 });
 
 test("GoatCounter is loaded once on all pages and their v2 mirrors", async () => {
