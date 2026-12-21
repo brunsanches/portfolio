@@ -101,19 +101,19 @@ svg {
   top: 15px;
 }
 .portfolio-layout {
-  width: min(1180px, calc(100% - 120px));
+  width: min(1920px, calc(100% - clamp(48px, 7vw, 160px)));
   margin: auto;
   display: grid;
-  grid-template-columns: 410px minmax(0, 1fr);
-  gap: 100px;
+  grid-template-columns: clamp(340px, 27vw, 500px) minmax(0, 1fr);
+  gap: clamp(48px, 5.5vw, 128px);
 }
 .profile {
   position: sticky;
   top: 0;
   height: 100dvh;
   min-height: 690px;
-  max-height: 1000px;
-  padding: 58px 0 38px;
+  max-height: 1200px;
+  padding: clamp(44px, 5.5vh, 80px) 0 clamp(28px, 3.5vh, 44px);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -146,7 +146,7 @@ svg {
   letter-spacing: 1.6px;
 }
 h1 {
-  font-size: 76px;
+  font-size: clamp(64px, 5vw, 96px);
   line-height: 1.02;
   font-weight: 700;
   letter-spacing: -4.5px;
@@ -156,7 +156,7 @@ h1 > span {
   color: var(--accent);
 }
 .profile-role {
-  font-size: 24px;
+  font-size: clamp(21px, 1.55vw, 28px);
   font-weight: 500;
   letter-spacing: -0.8px;
   color: var(--text);
@@ -164,10 +164,10 @@ h1 > span {
   line-height: 1.4;
 }
 .profile-description {
-  font-size: 13px;
+  font-size: clamp(13px, 0.88vw, 15px);
   line-height: 1.9;
   color: var(--text-muted);
-  max-width: 332px;
+  max-width: 38ch;
   margin-top: 18px;
 }
 .current-role {
@@ -287,7 +287,7 @@ nav {
 }
 main {
   min-width: 0;
-  padding-top: 65px;
+  padding-top: clamp(52px, 6vh, 84px);
 }
 .content-section {
   padding-bottom: 87px;
@@ -319,12 +319,12 @@ main {
 }
 .about-intro {
   display: grid;
-  grid-template-columns: 1fr 125px;
-  gap: 25px;
+  grid-template-columns: minmax(0, 1fr) clamp(120px, 10vw, 175px);
+  gap: clamp(22px, 2.4vw, 40px);
   align-items: start;
 }
 .intro-lead {
-  font-size: 22px;
+  font-size: clamp(20px, 1.55vw, 28px);
   line-height: 1.5;
   letter-spacing: -0.6px;
   color: var(--text);
@@ -335,9 +335,10 @@ main {
   font-weight: 500;
 }
 .about p:not(.intro-lead):not(.small-label) {
-  font-size: 13px;
+  font-size: clamp(13px, 0.9vw, 15px);
   line-height: 1.95;
   color: var(--text-muted);
+  max-width: 72ch;
 }
 .about > p {
   margin-top: 19px;
@@ -349,8 +350,8 @@ main {
   padding-top: 2px;
 }
 .portrait img {
-  width: 125px;
-  height: 145px;
+  width: clamp(120px, 10vw, 175px);
+  height: clamp(142px, 11.6vw, 205px);
   object-fit: cover;
   border-radius: var(--radius);
   border: 1px solid var(--border);
@@ -446,11 +447,11 @@ main {
   background: var(--preview-dark);
 }
 .saneducoin-preview {
-  height: 241px;
+  height: clamp(240px, 17.5vw, 310px);
   background: var(--preview-green);
   display: grid;
   grid-template-columns: 1fr 1fr;
-  padding: 29px 26px;
+  padding: clamp(26px, 2.2vw, 38px) clamp(24px, 2.2vw, 36px);
   gap: 12px;
 }
 .preview-heading {
@@ -499,7 +500,7 @@ main {
 .app-screens img {
   position: absolute;
   max-width: none;
-  width: 132px;
+  width: clamp(132px, 9.5vw, 172px);
   height: auto;
   border-radius: 15px;
   box-shadow: 0 8px 25px #0003;
@@ -510,7 +511,7 @@ main {
   transform: rotate(5deg);
 }
 .screen-secondary {
-  right: 96px;
+  right: clamp(96px, 7vw, 128px);
   top: 27px;
   transform: rotate(-9deg);
   opacity: 0.85;
@@ -704,7 +705,9 @@ main {
   display: block;
   width: 100%;
   height: auto;
+  max-height: 62vh;
   aspect-ratio: 4 / 3;
+  object-fit: contain;
   background: #0d1624;
 }
 .flow-diagram {
@@ -965,7 +968,7 @@ main {
   letter-spacing: 1px;
 }
 .achievement-feature h2 {
-  font-size: 27px;
+  font-size: clamp(24px, 1.8vw, 32px);
   line-height: 1.45;
   letter-spacing: -0.8px;
   margin-top: 14px;
@@ -1044,28 +1047,36 @@ main {
   }
 }
 @media (min-width: 1500px) {
-  .portfolio-layout {
-    width: 1200px;
-    grid-template-columns: 430px minmax(0, 1fr);
-    gap: 130px;
-  }
-  .profile {
-    padding-top: 75px;
-  }
-  main {
-    padding-top: 82px;
+  body {
+    font-size: clamp(14px, 0.85vw, 16px);
   }
   .identity {
-    padding-top: 55px;
+    padding-top: clamp(43px, 4.5vh, 64px);
   }
-  h1 {
-    font-size: 85px;
+  .project-body > p,
+  .experience-item > div > p,
+  .achievement-feature > p:not(.small-label),
+  .section-description {
+    font-size: clamp(12px, 0.82vw, 14px);
   }
-  .profile-role {
-    font-size: 26px;
+  .project-body .project-outcome {
+    font-size: clamp(11px, 0.78vw, 13px);
   }
-  .profile-description {
-    font-size: 14px;
+  .project-title-row h3 {
+    font-size: clamp(19px, 1.25vw, 23px);
+  }
+  .highlights strong {
+    font-size: clamp(28px, 1.9vw, 36px);
+  }
+  .about .highlights p,
+  .toolkit li {
+    font-size: clamp(10px, 0.7vw, 12px) !important;
+  }
+  .nav-link {
+    font-size: clamp(10px, 0.68vw, 12px);
+  }
+  .resume-link {
+    font-size: clamp(11px, 0.75vw, 13px);
   }
 }
 @media (max-height: 800px) and (min-width: 961px) {
@@ -1173,7 +1184,7 @@ main {
     scroll-padding-top: 32px;
   }
   .portfolio-layout {
-    width: min(680px, calc(100% - 72px));
+    width: min(760px, calc(100% - 64px));
     display: block;
   }
   .profile {
