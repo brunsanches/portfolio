@@ -834,7 +834,10 @@ main {
 .experience-item .tech-tags > li {
   font-size: 12px;
 }
-.experience-list + .inline-link {
+.resume-downloads {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
   margin-top: -5px;
 }
 .education-item {

@@ -64,7 +64,7 @@ O Top 3 se refere aos Saltos (projetos) de destaque, não a uma classificação 
 - [Página oficial do BLIS II, organizada pelo Sanfran iLab](https://luma.com/jq77w76b): data, local, desafio de engenharia de contexto e programação do evento.
 - As imagens e o GIF vêm da demonstração pública em `docs/assets/demo.gif` no repositório do projeto; não são uma nova gravação de testes. O GIF só abre quando o visitante escolhe o link, sem animação automática na página.
 
-A participação de Bruno é apresentada como construção em equipe, sem inventar uma divisão individual de tarefas ou premiação. O protótipo usa dados fictícios, não prevê decisões judiciais e mantém a revisão humana. Os botões de contato das páginas abrem a composição do Gmail com `brunosanches0816@gmail.com` preenchido, mantendo alternativa `mailto:` para outros aplicativos.
+A participação de Bruno é apresentada como construção em equipe, sem inventar uma divisão individual de tarefas ou premiação. O protótipo usa dados fictícios, não prevê decisões judiciais e mantém a revisão humana. Os botões de contato da home e deste estudo de caso abrem a composição do Gmail com `brunosanchesportfolio@gmail.com` preenchido, mantendo alternativa `mailto:` para outros aplicativos.
 
 ## Reconhecimento da Saint Paul
 
