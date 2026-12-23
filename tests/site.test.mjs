@@ -294,6 +294,23 @@ test("contact section keeps all contact links together", () => {
   );
 });
 
+test("both boletos case-study versions use the professional email in both contact buttons", async () => {
+  for (const path of ["/classificacao-boletos.html", "/v2/classificacao-boletos.html"]) {
+    const response = await fetch(base + path);
+    assert.equal(response.status, 200);
+    const document = await response.text();
+    const contact = document.match(/<section class="case-contact"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+    assert.ok(contact, path);
+    assert.deepEqual(
+      [...contact.matchAll(/href="([^"]+)"/g)].slice(0, 2).map((match) => match[1]),
+      [
+        "https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=brunosanchesportfolio%40gmail.com",
+        "mailto:brunosanchesportfolio@gmail.com",
+      ],
+    );
+  }
+});
+
 test("both portfolio versions offer the visual and ATS resumes and state the annual estimate", async () => {
   for (const path of ["/", "/v2/"]) {
     const response = await fetch(base + path);
