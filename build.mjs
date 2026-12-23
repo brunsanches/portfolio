@@ -7,6 +7,7 @@ const pages = [
   "gerador-etiquetas.html",
   "classificacao-boletos.html",
   "erp-barbearia.html",
+  "dashboard-power-bi.html",
 ];
 
 await rm("dist", { recursive: true, force: true });

@@ -12,6 +12,7 @@ const caseStudies = [
   "gerador-etiquetas.html",
   "classificacao-boletos.html",
   "erp-barbearia.html",
+  "dashboard-power-bi.html",
 ];
 
 before(async () => {
@@ -284,13 +285,50 @@ test("contact section keeps all contact links together", () => {
   assert.deepEqual(
     [...actions.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map((match) => match[1]),
     [
-      "https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=brunosanches0816%40gmail.com",
-      "mailto:brunosanches0816@gmail.com",
-      "mailto:brunosanches0816@gmail.com",
+      "https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=brunosanchesportfolio%40gmail.com",
+      "mailto:brunosanchesportfolio@gmail.com",
+      "mailto:brunosanchesportfolio@gmail.com",
       "https://www.linkedin.com/in/bruno-dos-santos-sanches",
       "https://github.com/brunsanches",
     ],
   );
+});
+
+test("both boletos case-study versions use the professional email in both contact buttons", async () => {
+  for (const path of ["/classificacao-boletos.html", "/v2/classificacao-boletos.html"]) {
+    const response = await fetch(base + path);
+    assert.equal(response.status, 200);
+    const document = await response.text();
+    const contact = document.match(/<section class="case-contact"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+    assert.ok(contact, path);
+    assert.deepEqual(
+      [...contact.matchAll(/href="([^"]+)"/g)].slice(0, 2).map((match) => match[1]),
+      [
+        "https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=brunosanchesportfolio%40gmail.com",
+        "mailto:brunosanchesportfolio@gmail.com",
+      ],
+    );
+  }
+});
+
+test("both portfolio versions offer the visual and ATS resumes and state the annual estimate", async () => {
+  for (const path of ["/", "/v2/"]) {
+    const response = await fetch(base + path);
+    assert.equal(response.status, 200);
+    const document = await response.text();
+    for (const [file, label] of [
+      ["bruno-sanches-curriculo.pdf", "Currículo visual (PDF)"],
+      ["bruno-sanches-curriculo-ats.pdf", "Currículo ATS (PDF)"],
+    ]) {
+      const link = [...document.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>\s*([^<]+)/g)]
+        .find(([, href, title]) => href.endsWith(file) && title.trim() === label);
+      assert.ok(link, `${path}: ${label}`);
+      const pdf = await fetch(new URL(link[1], base + path));
+      assert.equal(pdf.status, 200);
+      assert.equal(pdf.headers.get("content-type"), "application/pdf");
+    }
+    assert.match(document, /20 anexos por dia, 1 minuto por anexo e 220 dias úteis,\s+a tarefa manual consumiria cerca de 73 horas por ano\./);
+  }
 });
 
 test("server supports HEAD and rejects missing paths and writes", async () => {
